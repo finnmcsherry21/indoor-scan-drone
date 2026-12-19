@@ -1,0 +1,21 @@
+Category,Part Name,Spec / Notes,Status,Qty,Unit Price (USD),Extended (USD),Source / URL
+Flight Electronics,BetaFPV F4 20A V1 2-3S AIO FC,"F411 FC + 20A 4-in-1 ESC + Serial ELRS 2.4GHz RX, 25.5x25.5mm, 5V 2A BEC, XT30",Buy,1,65.99,65.99,https://www.racedayquads.com/products/betafpv-v1-f4-2-3s-aio-whoop-toothpick-flight-controller-w-20a-bit-4in1-esc-elrs-serial
+Propulsion,T-Motor M1103 8000KV Micro Motor,"2-3S brushless, 1.5mm shaft, 3-hole Ø9mm M2 mount (alt: BetaFPV 1103 8000KV 4-pk ~$50)",Buy,4,17.99,71.96,https://www.racedayquads.com/products/t-motor-m1103-8000kv-micro-motor
+Propulsion,Gemfan Hurricane 2512 2.5" Props (8-pk),"Tri-blade, 1.5mm shaft, 4 CW + 4 CCW (1 flight set + 1 spare set)",Buy,1,3.99,3.99,https://www.racedayquads.com/products/gemfan-hurricane-2512-tri-blade-2-5-prop-8-pack-choose-your-color
+Companion & Camera,Seeed Studio XIAO ESP32S3 Sense,"ESP32-S3 240MHz, 8MB PSRAM, OV2640 2MP camera, microSD slot, Wi-Fi, Arduino IDE",Buy,1,19.99,19.99,https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html
+Metric Scale Sensor,Adafruit VL53L1X ToF Distance Sensor,"I2C 0x29, 30-4000mm range, nadir altitude for metric SfM scale recovery",Buy,1,14.95,14.95,https://www.adafruit.com/product/3967
+Power,RDQ Series 7.6V 2S 650mAh 60C LiHV (XT30),"58x18x14.5mm, ~33g, 5-6 min indoor scan per pack",Buy,2,9.99,19.98,https://www.racedayquads.com/products/rdq-series-7-6v-2s-650mah-60c-lihv-battery-xt30
+Storage,32GB Class 10 microSDHC Card,"FAT32 formatted for XIAO ESP32S3 Sense JPEG + CSV logging",Buy,1,7.99,7.99,https://www.amazon.com/s?k=SanDisk+32GB+Ultra+microSDHC
+Consumables,Rosin-Core Solder (63/37, 0.8mm) + 15mm Battery Strap,"Inventory notes Q-Ming iron still needs solder/flux; 15x150mm Velcro strap",Buy,1,7.99,7.99,https://www.amazon.com/s?k=63+37+rosin+core+solder+0.8mm
+Ground Support (Optional*),RadioMaster Pocket ELRS 2.4GHz (Mode 2),"*Skip if you already own an ELRS 2.4GHz radio",Buy (Ground),1,71.50,71.50,https://radiomasterrc.com/products/pocket-radio-controller-m2
+Ground Support (Optional*),VIFLY ToothStor 4-Port 2S LiPo/LiHV Charger,"*Skip if you already own a 2S balance charger (USB-C PD powered)",Buy (Ground),1,40.99,40.99,https://www.racedayquads.com/products/draft-vifly-toothstor-4-port-2s-balance-charger-with-storage-mode
+3D Printed Parts,PLA Airframe Set (4 parts),"P_Frame_Main, P_Top_Canopy, P_Camera_Mount, P_Battery_Tray (~52g PLA on Bambu P2S)",Have,4,0.00,0.00,CAD/IndoorScanDrone_P2S_PLA_0.4.3mf
+Fasteners (Bolts),M2x4 Socket Head Cap Screw (DIN912),"Motor mounting (3/motor x 4 motors); Finn inventory qty=20 (Kwokker kit)",Have,12,0.00,0.00,Inventory: M2x4 socket head screw
+Fasteners (Bolts),M2x6 Socket Head Cap Screw (DIN912),"Camera Mount (2x) + VL53L1X ToF (2x); Finn inventory qty=20 (Kwokker kit)",Have,4,0.00,0.00,Inventory: M2x6 socket head screw
+Fasteners (Bolts),M2x8 Socket Head Cap Screw (DIN912),"AIO FC stack (4x) + Top Canopy (4x); Finn inventory qty=20 (Kwokker kit)",Have,8,0.00,0.00,Inventory: M2x8 socket head screw
+Fasteners (Bolts),M3x8 Socket Head Cap Screw (DIN912),"Battery Tray / Skid Plate (4x); Finn inventory qty=20 (Kwokker kit)",Have,4,0.00,0.00,Inventory: M3x8 socket head screw
+Fasteners (Washers),M2 Flat Washer,"AIO FC (4x) + Camera Mount (2x) + VL53L1X ToF (2x); Finn inventory qty=140",Have,8,0.00,0.00,Inventory: M2 flat washer
+Fasteners (Washers),M3 Flat Washer,"Battery Tray / Skid Plate (4x); Finn inventory qty=140",Have,4,0.00,0.00,Inventory: M3 flat washer
+Heat-Set Inserts,M2x4x3.2 Brass Heat-Set Insert,"FC (4x), Canopy (4x), ToF (2x), Cam Deck (2x); CAD hole Ø3.20mm; inventory qty=30",Have,12,0.00,0.00,Inventory: M2x4x3.2 heat-set insert
+Heat-Set Inserts,M3x4x4.2 Brass Heat-Set Insert,"Battery Tray belly mounts (4x); CAD hole Ø4.20mm; inventory qty=30",Have,4,0.00,0.00,Inventory: M3x4x4.2 heat-set insert
+Wiring & Tools,Dupont Signal Wires + USB-C Cable + Soldering Iron + INCLY Tips,"Cut Dupont leads for UART/I2C harness; Q-Ming iron + M2/M3 tips",Have,1,0.00,0.00,Inventory: Dupont Wires / Soldering iron
