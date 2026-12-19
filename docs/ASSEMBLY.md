@@ -25,11 +25,11 @@ Use the Q-Ming soldering iron + **INCLY M2 and M3 tips** set to **225 °C** (PLA
 
 | Qty | Insert (Inventory) | CAD Hole (Nominal) | Part & Exact Location |
 |---:|---|---|---|
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× FC bosses at `(±18.03, 0)`, `(0, ±18.03)` (from **top**) |
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× Canopy pillars at `(±15.5, ±15.5)` (from **top**) |
+| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× FC bosses at `(±18.385, 0)`, `(0, ±18.385)` (26×26 mm) (from **top**) |
+| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× Canopy pillars at `(±15.8, ±15.8)` (from **top**) |
 | 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — Front nose ToF bay at `(±10.16, +37.0)` (from **bottom**) |
 | 4 | `M3×4×4.2` Brass | Ø4.20 × 5.0 mm | `P_Frame_Main` — Belly battery bosses at `(±13.0, ±24.0)` (from **bottom**) |
-| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Top_Canopy` — Front camera deck at `(±8.0, +21.5)` (from **top**) |
+| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Top_Canopy` — Front camera deck at `(±8.0, +22.0)` (from **top**) |
 
 **Total: 12× `M2×4×3.2` + 4× `M3×4×4.2` = 16 inserts.**
 
@@ -41,16 +41,16 @@ Refer to `CAD/Assembly_Exploded.png` for callout numbers `[1]–[10]`. Do not ov
 
 | Step | Subassembly | Exact Fasteners (All in Inventory) | Notes |
 |---:|---|---|---|
-| **2a** | 4× `1103 8000KV` Motors → `P_Frame_Main` | **12× `M2×4` SHCS** (3/motor, 1.5 mm hex) | Insert from **bottom** of 2.2 mm motor pads. Do not use longer than M2×4 (hits stator). |
+| **2a** | 4× `1103 8000KV` Motors → `P_Frame_Main` | **16× `M2×4` SHCS** (4/motor, Ø9 mm pattern, 1.5 mm hex) | Insert from **bottom** of 2.2 mm motor pads. Do not use longer than M2×4 (hits stator). |
 | **2b** | `BetaFPV F4 20A AIO` → `P_Frame_Main` | **4× `M2×8` SHCS** + **4× `M2` flat washers** | Diamond orientation (arrow pointing `+Y` front). Washers under heads to protect PCB. |
-| **2c** | `Adafruit VL53L1X` → `P_Frame_Main` nose | **2× `M2×6` SHCS** + **2× `M2` flat washers** | Sensor lens faces **straight down** through nose cutout. Solder 4-wire I2C harness first. |
+| **2c** | `Adafruit VL53L1X` → `P_Frame_Main` nose | **2× `M2×6` SHCS** + **2× `M2` flat washers** | **Peel off the yellow/clear protective film on the VL53L1X lens!** Sensor faces straight down through 12×8 mm nose window (unobstructed 27° FoV). |
 | **3a** | `P_Battery_Tray` → `P_Frame_Main` belly | **4× `M3×8` SHCS** + **4× `M3` flat washers** | Bolt from bottom (2.5 mm hex). Thread 15 mm Velcro strap through side slots. |
-| **3b** | `XIAO ESP32S3 Sense` → `P_Top_Canopy` | Press-fit between internal canopy rails | USB-C port faces **rear (`-Y`)** out rear cutout; camera ribbon exits front (`+Y`). |
+| **3b** | `XIAO ESP32S3 Sense` → `P_Top_Canopy` | Press-fit between internal canopy rails | USB-C, microSD slot, and U.FL Wi-Fi antenna exit **rear (`-Y`)** through the 18×11.5 mm cutout (accessible without removing canopy); camera ribbon exits front (`+Y`). |
 | **3c** | `P_Top_Canopy` → `P_Frame_Main` pillars | **4× `M2×8` SHCS** (1.5 mm hex) | Drop screws down corner access bores into pillar inserts. |
 | **4a** | `P_Camera_Mount` + OV2640 → `P_Top_Canopy` | **2× `M2×6` SHCS** + **2× `M2` flat washers** | Seat OV2640 module into 10° downward pocket; bolt bracket to canopy front deck. |
 | **4b** | 4× `Gemfan 2512` Props + `2S 650mAh` LiHV | Press-fit 1.5 mm shafts; strap battery | Verify CW on M1/M4 and CCW on M2/M3. Slide battery to center CG on X/Y origin. |
 
-**Total Fasteners: 12× `M2×4`, 4× `M2×6`, 8× `M2×8`, 4× `M3×8` SHCS + 8× `M2` flat washers + 4× `M3` flat washers.**
+**Total Fasteners: 16× `M2×4`, 4× `M2×6`, 8× `M2×8`, 4× `M3×8` SHCS + 8× `M2` flat washers + 4× `M3` flat washers.**
 
 ---
 

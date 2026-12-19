@@ -16,8 +16,8 @@ CAD = REPO / "CAD"
 DOCS.mkdir(exist_ok=True)
 
 MOTOR_XY = 45.25
-FC_R = 18.03
-CANOPY_XY = 15.5
+FC_R = 18.385
+CANOPY_XY = 15.8
 BATT_X, BATT_Y = 13.0, 24.0
 TOF_Y = 37.0
 TOF_DX = 10.16
@@ -103,17 +103,17 @@ def assembled_meshes():
         (load_mesh("P_Battery_Tray"), C_BATT_T, 1.0),
         (load_mesh("E_AIO_FC_BetaFPV_F4_20A", (0, 0, 8.0)), C_PCB, 1.0),
         (load_mesh("E_XIAO_ESP32S3_Sense", (0, -1.0, 21.5)), C_PCB, 1.0),
-        (load_mesh("E_OV2640_Camera", (0, 25.8, 41.2), rot_x=-10), C_LIPO, 1.0),
+        (load_mesh("E_OV2640_Camera", (0, 26.3, 43.2), rot_x=-10), C_LIPO, 1.0),
         (load_mesh("E_VL53L1X_ToF", (0, TOF_Y, -1.6)), C_TOF, 1.0),
-        (load_mesh("E_LiPo_2S_650mAh", (0, 0, -10.8)), C_LIPO, 1.0),
+        (load_mesh("E_LiPo_2S_650mAh", (0, 0, -12.0)), C_LIPO, 1.0),
     ]
     for mx, my in [(MOTOR_XY, MOTOR_XY), (-MOTOR_XY, MOTOR_XY), (-MOTOR_XY, -MOTOR_XY), (MOTOR_XY, -MOTOR_XY)]:
         ms.append((load_mesh("E_Motor_1103_8000KV", (mx, my, 2.2)), C_MOTOR, 1.0))
-        ms.append((load_mesh("E_Prop_2512_3Blade", (mx, my, 12.7)), C_PROP, 0.92))
+        ms.append((load_mesh("E_Prop_2512_3Blade", (mx, my, 12.2)), C_PROP, 0.92))
     for cx, cy in [(CANOPY_XY, CANOPY_XY), (-CANOPY_XY, CANOPY_XY), (-CANOPY_XY, -CANOPY_XY), (CANOPY_XY, -CANOPY_XY)]:
         ms.append((load_mesh("H_M2x8_SHCS", (cx, cy, 21.2)), C_STEEL, 1.0))
     for kx in (-8.0, 8.0):
-        ms.append((load_mesh("H_M2x6_SHCS", (kx, 21.5, 36.7)), C_STEEL, 1.0))
+        ms.append((load_mesh("H_M2x6_SHCS", (kx, 22.0, 38.7)), C_STEEL, 1.0))
     return ms
 
 def render_iso():
@@ -123,7 +123,7 @@ def render_iso():
     set_equal_limits(ax, lim_xy=84, zmin=-26, zmax=52)
 
     fig.text(0.03, 0.94, "IndoorScan-25 — 2.5\" Ducted Indoor 3D-Scanning Quadcopter", fontsize=16, fontweight="bold", color="#101828")
-    fig.text(0.03, 0.90, "128 mm Wheelbase  |  All-PLA Print (Bambu P2S, 0.4 mm)  |  BetaFPV F4 20A ELRS AIO + XIAO ESP32S3 Sense + VL53L1X ToF  |  ~132 g AUW",
+    fig.text(0.03, 0.90, "128 mm Wheelbase  |  All-PLA Print (Bambu P2S, 0.4 mm)  |  BetaFPV F4 20A ELRS AIO + XIAO ESP32S3 Sense + VL53L1X ToF  |  ~135 g AUW",
              fontsize=9.3, color="#475467")
 
     legend_items = [
@@ -171,8 +171,8 @@ def render_exploded():
         (load_mesh("E_LiPo_2S_650mAh", (0, 0, -10.8 + Z_LIPO)), C_LIPO, 1.0),
     ]
     for kx in (-8.0, 8.0):
-        ms.append((load_mesh("H_M2x6_SHCS", (kx, 21.5, 36.7 + Z_CAM_MNT + 9)), C_STEEL, 1.0))
-        ms.append((load_mesh("H_M2x4x3.2_HeatInsert", (kx, 21.5, 30.0 + Z_CANOPY + 8)), C_BRASS, 1.0))
+        ms.append((load_mesh("H_M2x6_SHCS", (kx, 22.0, 38.7 + Z_CAM_MNT + 9)), C_STEEL, 1.0))
+        ms.append((load_mesh("H_M2x4x3.2_HeatInsert", (kx, 22.0, 32.0 + Z_CANOPY + 8)), C_BRASS, 1.0))
     for cx, cy in [(CANOPY_XY, CANOPY_XY), (-CANOPY_XY, CANOPY_XY), (-CANOPY_XY, -CANOPY_XY), (CANOPY_XY, -CANOPY_XY)]:
         ms.append((load_mesh("H_M2x8_SHCS", (cx, cy, 21.2 + Z_CANOPY + 12)), C_STEEL, 1.0))
         ms.append((load_mesh("H_M2x4x3.2_HeatInsert", (cx, cy, 14.0 + Z_FRAME + 7)), C_BRASS, 1.0))
@@ -230,8 +230,8 @@ def render_exploded():
         ("2",  "P_Top_Canopy (PLA)", "4× M2×8 SHCS into 4× M2×4×3.2\ninserts on Main Frame pillars"),
         ("3",  "E_XIAO_ESP32S3_Sense", "Snaps in canopy rails; rear USB-C\naccess + 4-wire UART/5V to FC"),
         ("4",  "4× Gemfan 2512 2.5\" Props", "1.5 mm press-fit (2 CW + 2 CCW)"),
-        ("5",  "4× 1103 8000KV Motors", "12× M2×4 SHCS (3/motor) from\nbottom of 2.2 mm motor pads"),
-        ("6",  "BetaFPV F4 20A ELRS AIO", "4× M2×8 SHCS + 4× M2 washers\ninto 4× M2×4×3.2 inserts (25.5×25.5)"),
+        ("5",  "4× 1103 8000KV Motors", "16× M2×4 SHCS (4/motor, Ø9mm)\nbottom of 2.2 mm motor pads"),
+        ("6",  "BetaFPV F4 20A ELRS AIO", "4× M2×8 SHCS + 4× M2 washers\ninto 4× M2×4×3.2 inserts (26×26mm)"),
         ("7",  "P_Frame_Main (PLA)", "128 mm wheelbase, Ø67.5 mm ducts\n(2.0 mm radial tip clearance)"),
         ("8",  "Adafruit VL53L1X ToF", "2× M2×6 SHCS + 2× M2 washers\ninto 2× M2×4×3.2 inserts (nadir)"),
         ("9",  "P_Battery_Tray / Skids", "4× M3×8 SHCS + 4× M3 washers\ninto 4× M3×4×4.2 inserts (belly)"),
@@ -245,7 +245,7 @@ def render_exploded():
 
     fig.patches.append(plt.Rectangle((rx - 0.005, 0.065), 0.31, 0.085, facecolor="#EFF6FF", edgecolor="#93C5FD", linewidth=0.9, transform=fig.transFigure))
     fig.text(rx + 0.005, 0.128, "FASTENER & INSERT TOTALS (ALL IN INVENTORY)", fontsize=8.0, fontweight="bold", color="#1D4ED8")
-    fig.text(rx + 0.005, 0.078, "Bolts: 12× M2×4, 4× M2×6, 8× M2×8, 4× M3×8 SHCS\nWashers: 8× M2 flat, 4× M3 flat\nHeat Inserts: 12× M2×4×3.2 (Ø3.20), 4× M3×4×4.2 (Ø4.20)",
+    fig.text(rx + 0.005, 0.078, "Bolts: 16× M2×4, 4× M2×6, 8× M2×8, 4× M3×8 SHCS\nWashers: 8× M2 flat, 4× M3 flat\nHeat Inserts: 12× M2×4×3.2 (Ø3.20), 4× M3×4×4.2 (Ø4.20)",
              fontsize=7.4, color="#1E3A8A", linespacing=1.35)
 
     out = CAD / "Assembly_Exploded.png"
@@ -261,7 +261,7 @@ def render_steps():
 
     titles = [
         ("STEP 1: Press 16× Brass Heat-Set Inserts", "12× M2×4×3.2 (4 FC, 4 canopy, 2 ToF, 2 cam) + 4× M3×4×4.2 (belly)"),
-        ("STEP 2: Motors, AIO FC & Nadir ToF Sensor", "12× M2×4 (motors), 4× M2×8 + washers (FC), 2× M2×6 + washers (ToF)"),
+        ("STEP 2: Motors, AIO FC & Nadir ToF Sensor", "16× M2×4 (motors), 4× M2×8 + washers (FC), 2× M2×6 + washers (ToF)"),
         ("STEP 3: Battery Tray, XIAO & Top Canopy", "4× M3×8 + washers (tray), seat XIAO in rails, 4× M2×8 (canopy)"),
         ("STEP 4: Camera Mount, Props & 2S Battery", "2× M2×6 + washers (camera), press 2.5\" props (CW/CCW), strap LiHV"),
     ]
@@ -293,10 +293,10 @@ def render_steps():
 
         if idx >= 3:
             ms.append((load_mesh("P_Camera_Mount"), C_CAM, 1.0))
-            ms.append((load_mesh("E_OV2640_Camera", (0, 25.8, 41.2), rot_x=-10), C_LIPO, 1.0))
-            ms.append((load_mesh("E_LiPo_2S_650mAh", (0, 0, -10.8)), C_LIPO, 1.0))
+            ms.append((load_mesh("E_OV2640_Camera", (0, 26.3, 43.2), rot_x=-10), C_LIPO, 1.0))
+            ms.append((load_mesh("E_LiPo_2S_650mAh", (0, 0, -12.0)), C_LIPO, 1.0))
             for mx, my in [(MOTOR_XY, MOTOR_XY), (-MOTOR_XY, MOTOR_XY), (-MOTOR_XY, -MOTOR_XY), (MOTOR_XY, -MOTOR_XY)]:
-                ms.append((load_mesh("E_Prop_2512_3Blade", (mx, my, 12.7)), C_PROP, 0.92))
+                ms.append((load_mesh("E_Prop_2512_3Blade", (mx, my, 12.2)), C_PROP, 0.92))
 
         render_scene(ax, ms, elev=28 if idx != 0 else 36, azim=-40)
         set_equal_limits(ax, lim_xy=88, zmin=-26, zmax=54)

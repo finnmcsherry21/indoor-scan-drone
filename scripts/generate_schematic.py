@@ -50,7 +50,7 @@ ax.text(27.2, 22.8, "VBAT (+)", ha="right", va="center", fontsize=7.8, fontweigh
 ax.text(27.2, 17.2, "GND (-)", ha="right", va="center", fontsize=7.8, fontweight="bold", color="#1E293B", zorder=4)
 
 # 2. AIO FC / 4-in-1 ESC / ELRS RX block (Center)
-box(ax, 42, 24, 42, 42, "BetaFPV F4 20A V1 AIO", "F411 FC + 20A 4-in-1 ESC + ELRS 2.4G\n25.5×25.5 mm | 5V 2A BEC | UART1/2", fc="#ECFDF5", ec="#059669", title_col="#065F46", lw=2.2)
+box(ax, 42, 24, 42, 42, "BetaFPV F4 20A V1 AIO", "F411 FC + 20A 4-in-1 ESC + ELRS 2.4G\n26×26 mm | 5V 3A + 9V 2A BEC | SH1.0 USB", fc="#ECFDF5", ec="#059669", title_col="#065F46", lw=2.2)
 
 # FC left-side pins
 fc_left = [
@@ -66,7 +66,7 @@ for y, txt, col in fc_left:
 fc_right = [
     (60, "M1 (RR)", "#334155"),
     (53, "M2 (FR)", "#334155"),
-    (44, "5V (2A BEC)", "#DC2626"),
+    (44, "5V (3A BEC)", "#DC2626"),
     (39, "GND", "#1E293B"),
     (34, "TX1 (MSP)", "#2563EB"),
     (29, "RX1 (MSP)", "#7C3AED"),
@@ -91,7 +91,7 @@ wire(ax, [(21.2, 73), (35, 73), (35, 60), (42, 60)], "#475569", lw=2.4, label="3
 wire(ax, [(21.2, 51), (42, 51)], "#475569", lw=2.4, label="3-Phase (M3)", lpos=(31.5, 51), lcol="#334155")
 wire(ax, [(84, 53), (88, 53), (88, 73), (89.8, 73)], "#475569", lw=2.4, label="3-Phase (M2)", lpos=(88, 66), lcol="#334155")
 wire(ax, [(84, 60), (86, 60), (86, 56), (89.8, 56)], "#475569", lw=2.4)
-ax.text(56, 77.5, "1103 8000KV Motors (×4): 3-wire solder pads; swap any 2 phases or reverse in BLHeli Configurator", ha="center", va="center", fontsize=8.0, color="#475467", bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.8))
+ax.text(56, 77.5, "T-Motor M1103 8000KV (×4): JST-1.25 plugs or direct solder pads; reverse spin in BLHeli/ESC Configurator", ha="center", va="center", fontsize=8.0, color="#475467", bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.8))
 
 # Battery to FC heavy power wires (16 AWG XT30)
 wire(ax, [(28, 22.8), (34, 22.8), (34, 36), (42, 36)], "#DC2626", lw=3.6, label="VBAT 7.6V (16AWG)", lpos=(34, 39.5), lcol="#DC2626")

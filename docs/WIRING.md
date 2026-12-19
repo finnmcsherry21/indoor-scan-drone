@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 2S 650mAh LiHV | XT30 Red (+) | BetaFPV F4 20A AIO | `VBAT (+)` | Pre-soldered 16 AWG XT30 pigtail |
 | 2S 650mAh LiHV | XT30 Black (-) | BetaFPV F4 20A AIO | `GND (-)` | Pre-soldered 16 AWG XT30 pigtail |
-| Motor 1 (Rear-Right) | 3-phase wires | BetaFPV F4 20A AIO | `M1` (3 pads) | Spin **CW** (swap any 2 wires or reverse in BLHeli) |
+| Motor 1 (Rear-Right) | 3-phase (24AWG, 75mm) | BetaFPV F4 20A AIO | `M1` (solder or JST-1.25) | Spin **CW** (swap any 2 wires or reverse in BLHeli) |
 | Motor 2 (Front-Right) | 3-phase wires | BetaFPV F4 20A AIO | `M2` (3 pads) | Spin **CCW** |
 | Motor 3 (Rear-Left) | 3-phase wires | BetaFPV F4 20A AIO | `M3` (3 pads) | Spin **CCW** |
 | Motor 4 (Front-Left) | 3-phase wires | BetaFPV F4 20A AIO | `M4` (3 pads) | Spin **CW** |
@@ -19,7 +19,7 @@
 
 | BetaFPV F4 20A AIO | XIAO ESP32S3 Sense | GPIO | Function |
 |---|---|---|---|
-| `5V` (2A BEC) | `5V` (VBUS) | — | 5 V regulated power |
+| `5V` (3A BEC) | `5V` (VBUS) | — | 5 V regulated power |
 | `GND` | `GND` | — | Common ground |
 | `TX1` | `D7` (RX) | `GPIO44` | MSP v1 telemetry (115200 baud, 3.3 V logic) |
 | `RX1` | `D6` (TX) | `GPIO43` | MSP v1 requests (115200 baud, 3.3 V logic) |
@@ -43,7 +43,7 @@
 
 ## 2. Betaflight Configuration (Exact CLI Paste Block)
 
-1. Remove all propellers. Plug USB-C into the **BetaFPV F4 20A AIO** and open **Betaflight Configurator**.
+1. Remove all propellers. Plug the included **SH1.0 4-pin to USB-C adapter** into the **BetaFPV F4 20A AIO** side port and open **Betaflight Configurator**.
 2. Bind your ELRS 2.4 GHz radio (RadioMaster Pocket) using your ELRS binding phrase in the **Receiver** tab (`Serial (via UART)` → `CRSF`).
 3. Verify transmitter channels in the **Receiver** tab:
    - `AUX1` (CH5): 2-position Arm switch
@@ -61,6 +61,8 @@ set throttle_limit_type = SCALE
 set throttle_limit_percent = 75
 set motor_pwm_protocol = DSHOT300
 set dshot_bidir = OFF
+set dyn_notch_count = 3
+set dyn_notch_min_hz = 100
 
 # Modes: AUX1 (CH5) = ARM (1700-2100), ANGLE always on (900-2100)
 aux 0 0 0 1700 2100 0 0

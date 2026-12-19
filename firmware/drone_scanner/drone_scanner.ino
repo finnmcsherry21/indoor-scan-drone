@@ -33,7 +33,7 @@
 #define PIN_I2C_SDA      5  // D4
 #define PIN_I2C_SCL      6  // D5
 #define PIN_SD_CS       21  // Sense shield microSD CS
-#define PIN_LED         21  // Status LED (active low on XIAO; shared on some revs - use Serial/HTTP)
+// Note: GPIO21 is shared with USER_LED and microSD CS on Sense shield — do NOT drive as LED!
 
 // Camera pins for XIAO ESP32S3 Sense (OV2640)
 #define PWDN_GPIO_NUM   -1
@@ -289,6 +289,7 @@ bool initCamera() {
   cfg.pixel_format = PIXFORMAT_JPEG;
   cfg.frame_size   = FRAMESIZE_UXGA; // 1600x1200 (8MB PSRAM required)
   cfg.jpeg_quality = 10;             // High quality for COLMAP feature matching
+  cfg.fb_location  = CAMERA_FB_IN_PSRAM; // Official Seeed XIAO ESP32S3 Sense setting
   cfg.fb_count     = 2;
   cfg.grab_mode    = CAMERA_GRAB_LATEST;
 

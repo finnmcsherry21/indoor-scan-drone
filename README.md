@@ -10,11 +10,11 @@ A lightweight, all-PLA 3D-printable 2.5" ducted cinewhoop built around a standar
 |---|---|
 | Class / Wheelbase | 2.5" Ducted Cinewhoop — **128 mm** diagonal wheelbase (162.5 × 162.5 × 52 mm) |
 | Propellers / Ducts | Gemfan 2512 2.5" tri-blade (Ø63.5 mm), Ø67.5 mm duct ID (**2.0 mm** radial tip clearance) |
-| Flight Controller | BetaFPV F4 20A V1 2–3S AIO (F411 FC + 20A 4-in-1 ESC + Serial ELRS 2.4 GHz + 5V 2A BEC) |
+| Flight Controller | BetaFPV F4 20A V1 2–3S AIO (F411 FC + 20A 4-in-1 ESC + Serial ELRS 2.4 GHz + 5V 3A + 9V 2A BEC, 26×26 mm, SH1.0 USB) |
 | Companion & Camera | Seeed Studio XIAO ESP32S3 Sense (OV2640 2 MP @ 10° down tilt + microSD + Wi-Fi AP) |
 | Metric Scale Sensor | Adafruit VL53L1X ToF (nadir, 30–4000 mm, I2C `0x29`) |
-| Airframe Material | **100% PLA** (~52 g printed on Bambu Lab P2S, 0.4 mm nozzle, **zero supports**) |
-| Estimated AUW / Thrust | **~132 g** AUW with 2S 650mAh LiHV (~3.1:1 thrust-to-weight, ~5–6 min indoor scan) |
+| Airframe Material | **100% PLA** (~54 g printed on Bambu Lab P2S, 0.4 mm nozzle, **zero supports**) |
+| Estimated AUW / Thrust | **~135 g** AUW with 2S 650mAh LiHV (~3.1:1 thrust-to-weight, ~5–6 min indoor scan) |
 
 ---
 
@@ -26,7 +26,7 @@ A lightweight, all-PLA 3D-printable 2.5" ducted cinewhoop built around a standar
 
 | Type | Part | Qty | CAD Hole (Nominal) | Exact Location |
 |---|---|---:|---|---|
-| **Bolt** | `M2×4` SHCS (DIN912) | 12 | Ø2.00 mm | 4× 1103 motors (3 per motor from bottom of 2.2 mm pad) |
+| **Bolt** | `M2×4` SHCS (DIN912) | 16 | Ø2.00 mm | 4× T-Motor M1103 motors (4 per motor, Ø9.0 mm pattern, from bottom of 2.2 mm pad) |
 | **Bolt** | `M2×6` SHCS (DIN912) | 4 | Ø2.00 mm | `P_Camera_Mount` (2×) + `VL53L1X` nadir ToF (2×) |
 | **Bolt** | `M2×8` SHCS (DIN912) | 8 | Ø2.00 mm | `BetaFPV F4 20A AIO` FC (4×) + `P_Top_Canopy` pillars (4×) |
 | **Bolt** | `M3×8` SHCS (DIN912) | 4 | Ø3.00 mm | `P_Battery_Tray` / landing skids to frame belly (4×) |
@@ -45,7 +45,7 @@ Full line-item BOM with verified live links: [`CAD/BOM.csv`](CAD/BOM.csv) (cross
 |---|---|---:|---|
 | **Drone Electronics, Propulsion, 2× Batteries, microSD, Solder** | **Buy** | **$212.84** | BetaFPV F4 20A AIO ($65.99), 4× T-Motor M1103 8000KV ($71.96; *alt: BetaFPV 1103 4-pk ~$50*), Gemfan 2512 8-pk ($3.99), XIAO ESP32S3 Sense ($19.99), Adafruit VL53L1X ($14.95), 2× RDQ 2S 650mAh LiHV ($19.98), 32 GB microSD ($7.99), 63/37 Solder + Strap ($7.99) |
 | **Ground Support (skip if owned)** | **Buy (Optional)** | **$112.49** | RadioMaster Pocket ELRS M2 ($71.50) + VIFLY ToothStor 2S USB-C Charger ($40.99) |
-| **Printed Parts, All Bolts, Washers, Heat Inserts, Dupont Wires, Tools** | **Have** | **$0.00** | 4× PLA parts on Bambu P2S, 28× M2/M3 SHCS, 12× flat washers, 16× INCLY brass inserts, Dupont signal wires, USB-C cable, Q-Ming iron + INCLY tips |
+| **Printed Parts, All Bolts, Washers, Heat Inserts, Dupont Wires, Tools** | **Have** | **$0.00** | 4× PLA parts on Bambu P2S, 32× M2/M3 SHCS, 12× flat washers, 16× INCLY brass inserts, Dupont signal wires, USB-C cable, Q-Ming iron + INCLY tips |
 
 ---
 
