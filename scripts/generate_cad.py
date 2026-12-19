@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Parametric Metric (MMGS) CAD Generator for IndoorScan-25 (Rev 2 — Primary-Source Audited)
-2.5" Ducted Indoor 3D-Scanning Quadcopter (PLA, Bambu P2S, 0.4mm nozzle)
+Parametric Metric (MMGS) CAD Generator for IndoorScan-25 (Rev 3 — Hover-Assisted ArduPilot)
+2.5" Ducted Indoor 3D-Scanning Quadcopter (PLA, Bambu P2S, 0.4mm nozzle, 0 supports)
 
-Verified against official manufacturer docs:
-- BetaFPV F4 2-3S 20A AIO FC V1: 26.0 x 26.0 mm diamond mount (R = 18.385 mm), SH1.0 4-pin USB port, 5V 3A BEC, UART1 free.
-- T-Motor M1103 8000KV: 4-hole Ø9.0 mm (90 deg) M2 pattern, Ø14.4 x 14.0 mm envelope, 1.5 mm shaft, Ø4.8 mm circlip clearance.
-- Gemfan Hurricane 2512: 2.5" (63.5 mm) tri-blade, 1.5 mm press-fit shaft.
-- Seeed XIAO ESP32S3 Sense: 21.0 x 17.5 x 9.0 mm stacked, rear USB-C + microSD + U.FL access.
-- Adafruit VL53L1X (#3967): 25.5 x 17.5 x 4.6 mm, 20.32 mm hole spacing, 27 deg nadir FoV cone.
-- RDQ 2S 650mAh 60C LiHV (XT30): 63.0 x 17.0 x 16.0 mm pack -> 19.0 x 18.0 mm tray pocket (+2.0 mm strap clearance).
+Verified against primary official docs:
+- SpeedyBee F405 AIO 40A (ArduPilot target SpeedyBeeF405AIO): 33.0x33.0x8.0 mm (36.5x36.5 clearance), 25.5x25.5 mm diamond M2 mount (R=18.031 mm), onboard USB-C, 3-6S, 5V 2A BEC.
+- MicoAir MTF-01 Optical Flow + 8m LiDAR: 29.3x17.0x14.5 mm, 4x Ø2.5 mm holes at 24.3x12.0 mm, connector forward (+Y) for ArduPilot, unobstructed 42 deg nadir FoV.
+- HappyModel EP2 TCXO ELRS 2.4GHz RX: 10.0x10.0x6.0 mm ceramic tower antenna, UART6 (SERIAL6).
+- T-Motor M1103 8000KV (2-3S): 4-hole Ø9.0 mm (90 deg) M2 mount, Ø14.4x14.0 mm, 1.5 mm shaft, Ø4.8 mm circlip bore.
+- Gemfan Hurricane 2512 2.5" tri-blade (Ø63.5 mm, 1.5 mm press-fit).
+- Seeed XIAO ESP32S3 Sense: 21.0x17.5x9.0 mm stacked, rear USB-C + microSD + U.FL access, MAVLink v2 on UART5.
+- Tattu R-Line 550mAh 3S 95C 11.4V LiHV (XT30): 67.6x15.8x21.3 mm (43 g) -> tray 18.5x23.5 mm inner pocket (+2.2 mm strap clearance), offset -7.0 mm Y to balance CG at (0,0).
 """
 
 import math
@@ -42,42 +43,46 @@ for d in (PARTS_DIR, STL_TMP, RENDER_STL):
     d.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Master Parametric Dimensions (mm) — Verified Official Specs
+# Master Parametric Dimensions (mm) — Rev 3 Verified Official Specs
 # ---------------------------------------------------------------------------
-MOTOR_XY = 45.25           # Diagonal wheelbase = 2 * sqrt(2) * 45.25 = 127.99 mm (~128 mm)
-PROP_DIA = 63.50           # 2.5 inch Gemfan 2512
+MOTOR_XY = 45.25           # Diagonal wheelbase = 127.99 mm (~128 mm)
+PROP_DIA = 63.50           # 2.5" Gemfan 2512
 TIP_CLEARANCE = 2.00       # Radial prop-tip clearance
 DUCT_ID = PROP_DIA + 2.0 * TIP_CLEARANCE  # 67.50 mm
 DUCT_WALL = 2.25           # 5 perimeters @ 0.45 mm
 DUCT_OD = DUCT_ID + 2.0 * DUCT_WALL       # 72.00 mm
-DUCT_H = 18.00             # Shroud height (prop sits cleanly inside at Z=12.2..16.4 mm)
+DUCT_H = 18.00             # Shroud height
 
-DECK_THK = 3.20            # Central deck thickness
-MOTOR_PAD_THK = 2.20       # Motor mount pad thickness (M2x4 -> 1.8 mm thread into M1103 base)
+DECK_THK = 3.20
+MOTOR_PAD_THK = 2.20
 
 # Verified mounting coordinates
-FC_MOUNT_R = 26.0 / math.sqrt(2.0)  # 18.385 mm (exact 26.0 x 26.0 mm BetaFPV F4 20A V1 diamond pattern)
+FC_MOUNT_R = 25.5 / math.sqrt(2.0)  # 18.031 mm (exact 25.5 x 25.5 mm SpeedyBee F405 AIO diamond)
 FC_BOSS_H = 8.00
-CANOPY_XY = 15.80          # 4x Canopy pillars at (+/-15.8, +/-15.8) — clear of rotated 30x30 FC & ducts
-CANOPY_H = 18.00           # Canopy Z = 18.0..36.0 mm (generous clearance for 9 mm stacked XIAO Sense + SD + U.FL)
-BATT_X = 13.00             # 4x Battery tray M3 mounts at (+/-13.0, +/-24.0)
-BATT_Y = 24.00
-BATT_TRAY_ZMIN = -23.40    # Z=-3.0 down to -23.40 (bottom ribs 2.4 mm -> 18.0 mm inner height for 16.0 mm LiHV + strap!)
-TOF_Y = 37.00              # Downward VL53L1X center Y
-TOF_HOLE_DX = 10.16        # 20.32 mm Adafruit mounting hole spacing
+CANOPY_XY = 17.20          # 4x Canopy pillars at (+/-17.2, +/-17.2) -> generous clearance around 36.5x36.5 SpeedyBee AIO
+CANOPY_H = 20.00           # Z = 18.0..38.0 mm (room for SpeedyBee 8mm heatsink + XIAO Sense 9mm + EP2 RX!)
+BATT_CENTER_Y = -7.00      # -7.0 mm rear CG balance offset for 43g 3S pack vs front MTF-01 + camera!
+BATT_X = 12.50
+BATT_Y_FWD = BATT_CENTER_Y + 21.00  # +14.00 mm
+BATT_Y_AFT = BATT_CENTER_Y - 21.00  # -28.00 mm
+BATT_TRAY_ZMIN = -28.90    # Z=-3.0 down to -28.90 (2.4 mm bottom ribs -> 23.5 mm inner height for 21.3 mm 3S pack + strap, clears 14.5 mm MTF-01!)
 
-# Nominal hardware diameters (NO FDM clearance baked in; Finn uses XY comp in Bambu Studio)
+# MicoAir MTF-01 Optical Flow + 8m LiDAR (29.3 Y x 17.0 X x 14.5 Z, connector forward +Y)
+MTF_Y = 44.00              # Y = 29.35..58.65 (cleanly clear of battery front at +26.8 & ducts!)
+MTF_DX = 6.00              # 12.0 mm width hole spacing
+MTF_DY = 12.15             # 24.3 mm length hole spacing
+
+# Nominal hardware diameters (NO FDM shrinkage baked in)
 M2_CLEAR_D = 2.00
 M3_CLEAR_D = 3.00
-M2_INSERT_D = 3.20         # INCLY M2x4x3.2 nominal OD
-M2_INSERT_DEPTH = 5.00     # 4.0 mm insert + 1.0 mm clearance
-M3_INSERT_D = 4.20         # INCLY M3x4x4.2 nominal OD
-M3_INSERT_DEPTH = 5.00     # 4.0 mm insert + 1.0 mm clearance
+M2_INSERT_D = 3.20
+M2_INSERT_DEPTH = 5.00
+M3_INSERT_D = 4.20
+M3_INSERT_DEPTH = 5.00
 
 
 def build_frame_main() -> Part:
-    """Main ducted quadcopter frame (PLA, prints flat on Z=0, zero supports).
-    4-hole Ø9.0 mm (90 deg) M2 motor pads for T-Motor M1103 8000KV + 26x26 mm FC diamond bosses."""
+    """Main ducted quadcopter frame (PLA, flat on Z=0, 0 supports)."""
     motor_coords = [
         ( MOTOR_XY,  MOTOR_XY),
         (-MOTOR_XY,  MOTOR_XY),
@@ -86,28 +91,20 @@ def build_frame_main() -> Part:
     ]
 
     # Central rounded deck
-    frame = extrude(RectangleRounded(58.0, 58.0, radius=9.0), amount=DECK_THK)
+    frame = extrude(RectangleRounded(60.0, 62.0, radius=9.0), amount=DECK_THK)
 
-    # Front nose extension for downward Adafruit VL53L1X ToF sensor
-    frame = frame + extrude(Location((0.0, 34.5)) * RectangleRounded(30.0, 19.0, radius=4.0), amount=6.0)
+    # Front nose bay for MicoAir MTF-01 Optical Flow + 8m LiDAR (X: -10..+10, Y: +26..+60)
+    frame = frame + extrude(Location((0.0, 43.0)) * RectangleRounded(20.0, 34.0, radius=3.5), amount=6.0)
 
     for mx, my in motor_coords:
-        # Outer duct ring
-        duct_outer = Location((mx, my, 0)) * Cylinder(
-            DUCT_OD / 2.0, DUCT_H, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
-        duct_inner = Location((mx, my, -0.5)) * Cylinder(
-            DUCT_ID / 2.0, DUCT_H + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
+        duct_outer = Location((mx, my, 0)) * Cylinder(DUCT_OD / 2.0, DUCT_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        duct_inner = Location((mx, my, -0.5)) * Cylinder(DUCT_ID / 2.0, DUCT_H + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
         frame = frame + (duct_outer - duct_inner)
 
-        # Motor hub pad (Ø18.4 mm, thickness 2.2 mm)
-        hub = Location((mx, my, 0)) * Cylinder(
-            9.2, MOTOR_PAD_THK, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
-        frame = frame + hub
+        # Motor hub pad (Ø18.4 mm, 2.2 mm thick)
+        frame = frame + Location((mx, my, 0)) * Cylinder(9.2, MOTOR_PAD_THK, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-        # 4 symmetric radial spokes at 45/135/225/315 deg (stiffer PLA duct, keeps 0/90/180/270 bolt holes in solid hub)
+        # 4 symmetric radial spokes at 45/135/225/315 deg
         for k in range(4):
             ang = 45.0 + k * 90.0
             spoke = (
@@ -118,160 +115,126 @@ def build_frame_main() -> Part:
             )
             frame = frame + spoke
 
-        # Stiffened diagonal arm beam (12 x 6 mm) connecting center deck to duct outer wall
+        # Stiffened diagonal arm beam (12 x 6 mm)
         arm_ang = math.degrees(math.atan2(my, mx))
         arm_len = math.hypot(mx, my) - DUCT_OD / 2.0 + 6.0
-        arm = (
-            Rotation(0, 0, arm_ang)
-            * Location((arm_len / 2.0, 0, 0))
-            * Box(arm_len, 12.0, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        )
+        arm = Rotation(0, 0, arm_ang) * Location((arm_len / 2.0, 0, 0)) * Box(arm_len, 12.0, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
         frame = frame + arm
 
-    # Perimeter bridges between adjacent ducts (4.5 x 6.0 mm for high torsional stiffness / low gyro noise)
+    # Perimeter bridges between adjacent ducts (4.5 x 6.0 mm)
     bridge_span = 2.0 * MOTOR_XY - DUCT_OD + 6.0
-    for bx, by, ang in [
-        (0.0,  MOTOR_XY, 0.0),
-        (0.0, -MOTOR_XY, 0.0),
-        ( MOTOR_XY, 0.0, 90.0),
-        (-MOTOR_XY, 0.0, 90.0),
-    ]:
-        br = (
-            Location((bx, by, 0))
-            * Rotation(0, 0, ang)
-            * Box(bridge_span, 4.5, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        )
-        frame = frame + br
+    for bx, by, ang in [(0.0, MOTOR_XY, 0.0), (0.0, -MOTOR_XY, 0.0), (MOTOR_XY, 0.0, 90.0), (-MOTOR_XY, 0.0, 90.0)]:
+        frame = frame + Location((bx, by, 0)) * Rotation(0, 0, ang) * Box(bridge_span, 4.5, 6.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # FC mounting bosses (4x exact 26.0 x 26.0 mm diamond pattern -> R = 18.385 mm, Ø7.6 mm OD)
+    # FC mounting bosses (4x exact 25.5 x 25.5 mm SpeedyBee F405 AIO diamond -> R=18.031 mm)
     fc_pts = [(FC_MOUNT_R, 0), (-FC_MOUNT_R, 0), (0, FC_MOUNT_R), (0, -FC_MOUNT_R)]
     for fx, fy in fc_pts:
         frame = frame + Location((fx, fy, 0)) * Cylinder(3.8, FC_BOSS_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Canopy mounting pillars (4x at +/-15.8, +/-15.8, Ø7.6 mm OD, height 18.0 mm)
-    canopy_pts = [
-        ( CANOPY_XY,  CANOPY_XY),
-        (-CANOPY_XY,  CANOPY_XY),
-        (-CANOPY_XY, -CANOPY_XY),
-        ( CANOPY_XY, -CANOPY_XY),
-    ]
+    # Canopy mounting pillars (4x at +/-17.2, +/-17.2, height 18.0 mm)
+    canopy_pts = [(CANOPY_XY, CANOPY_XY), (-CANOPY_XY, CANOPY_XY), (-CANOPY_XY, -CANOPY_XY), (CANOPY_XY, -CANOPY_XY)]
     for cx, cy in canopy_pts:
         frame = frame + Location((cx, cy, 0)) * Cylinder(3.8, DUCT_H, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Battery Tray M3 insert bosses (4x at +/-13.0, +/-24.0, Ø8.4 mm OD -> 2.1 mm wall around Ø4.20 mm insert)
-    batt_pts = [
-        ( BATT_X,  BATT_Y),
-        (-BATT_X,  BATT_Y),
-        (-BATT_X, -BATT_Y),
-        ( BATT_X, -BATT_Y),
-    ]
+    # Battery Tray M3 insert bosses (4x at +/-12.5, +14.0 / -28.0)
+    batt_pts = [(BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_AFT), (BATT_X, BATT_Y_AFT)]
     for bx, by in batt_pts:
         frame = frame + Location((bx, by, 0)) * Cylinder(4.2, 6.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     # --- SUBTRACT ALL CUTOUTS & NOMINAL HOLES ---
     for mx, my in motor_coords:
-        # Clean duct interior
-        frame = frame - Location((mx, my, MOTOR_PAD_THK)) * Cylinder(
-            DUCT_ID / 2.0, DUCT_H + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
-        # Center circlip / E-clip clearance bore (Ø4.80 mm)
-        frame = frame - Location((mx, my, -0.5)) * Cylinder(
-            2.40, MOTOR_PAD_THK + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
-        # 4x M2 nominal motor mounting holes on Ø9.0 mm bolt circle (90 deg intervals — T-Motor M1103 spec!)
+        frame = frame - Location((mx, my, MOTOR_PAD_THK)) * Cylinder(DUCT_ID / 2.0, DUCT_H + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        # Ø4.80 mm circlip clearance bore
+        frame = frame - Location((mx, my, -0.5)) * Cylinder(2.40, MOTOR_PAD_THK + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        # 4x M2 nominal holes on Ø9.0 mm (90 deg) for T-Motor M1103
         for k in range(4):
             a = math.radians(k * 90.0)
-            hx = mx + 4.5 * math.cos(a)
-            hy = my + 4.5 * math.sin(a)
-            frame = frame - Location((hx, hy, -0.5)) * Cylinder(
+            frame = frame - Location((mx + 4.5 * math.cos(a), my + 4.5 * math.sin(a), -0.5)) * Cylinder(
                 M2_CLEAR_D / 2.0, MOTOR_PAD_THK + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
             )
 
-    # Ventilation slots under AIO FC/ESC MOSFETs (PLA thermal protection)
+    # Ventilation slots under AIO FC/ESC
     for vx, vy, ang in [(6.5, 6.5, 45), (-6.5, 6.5, -45), (-6.5, -6.5, 45), (6.5, -6.5, -45)]:
         vsk = Location((vx, vy, -0.5)) * Rotation(0, 0, ang) * SlotOverall(11.0, 3.6)
         frame = frame - extrude(vsk, amount=DECK_THK + 2.0)
-
-    # Center weight-relief / wire-pass hole
     frame = frame - Location((0, 0, -0.5)) * Cylinder(3.5, DECK_THK + 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # FC blind M2 insert holes (from top Z=8.0 down 5.0 mm, Ø3.20 mm straight)
+    # FC blind M2 insert holes (from top Z=8.0 down 5.0 mm, Ø3.20 mm)
     for fx, fy in fc_pts:
         frame = frame - Location((fx, fy, FC_BOSS_H - M2_INSERT_DEPTH)) * Cylinder(
             M2_INSERT_D / 2.0, M2_INSERT_DEPTH + 0.5, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
 
-    # Canopy pillar blind M2 insert holes (from top Z=18.0 down 5.0 mm, Ø3.20 mm straight)
+    # Canopy pillar blind M2 insert holes (from top Z=18.0 down 5.0 mm, Ø3.20 mm)
     for cx, cy in canopy_pts:
         frame = frame - Location((cx, cy, DUCT_H - M2_INSERT_DEPTH)) * Cylinder(
             M2_INSERT_D / 2.0, M2_INSERT_DEPTH + 0.5, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
 
-    # Battery tray blind M3 insert holes (from bottom Z=0.0 up 5.0 mm, Ø4.20 mm straight)
+    # Battery tray blind M3 insert holes (from bottom Z=0.0 up 5.0 mm, Ø4.20 mm)
     for bx, by in batt_pts:
         frame = frame - Location((bx, by, -0.2)) * Cylinder(
             M3_INSERT_D / 2.0, M3_INSERT_DEPTH + 0.2, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
 
-    # VL53L1X ToF nadir optical window (12 x 8 mm -> 100% unobstructed 27 deg FoV cone) + 2x M2 insert holes
-    frame = frame - Location((0.0, TOF_Y, -0.5)) * Box(12.0, 8.0, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    for tx in (-TOF_HOLE_DX, TOF_HOLE_DX):
-        frame = frame - Location((tx, TOF_Y, -0.2)) * Cylinder(
-            M2_INSERT_D / 2.0, M2_INSERT_DEPTH + 0.2, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
+    # MicoAir MTF-01 optical/wiring pass-through cutout (10 x 16 mm) + 4x M2 insert holes from bottom (24.3 x 12.0 mm)
+    frame = frame - Location((0.0, MTF_Y, -0.5)) * Box(9.0, 16.0, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    for mx_off in (-MTF_DX, MTF_DX):
+        for my_off in (-MTF_DY, MTF_DY):
+            frame = frame - Location((mx_off, MTF_Y + my_off, -0.2)) * Cylinder(
+                M2_INSERT_D / 2.0, M2_INSERT_DEPTH + 0.2, align=(Align.CENTER, Align.CENTER, Align.MIN)
+            )
 
     frame.label = "P_Frame_Main"
     return frame
 
 
 def build_top_canopy() -> Part:
-    """Ventilated PLA top canopy + internal XIAO ESP32S3 Sense cradle + front camera mount deck.
-    Assembled Z = 18.0..36.0 mm (18 mm tall -> 10.5 mm internal room for stacked XIAO Sense + SD + U.FL).
-    Prints upside-down flat on Z=36.0 face with ZERO supports."""
-    z0 = DUCT_H          # 18.0
-    h_tot = CANOPY_H     # 18.0 -> Z = 18.0..36.0
+    """Ventilated PLA top canopy (Z = 18.0..38.0 mm) cradling XIAO ESP32S3 Sense + HappyModel EP2 ELRS RX.
+    Full-height corner bosses at (+/-17.2, +/-17.2) -> prints upside-down flat on Z=38 with ZERO supports."""
+    z0 = DUCT_H       # 18.0
+    h_tot = CANOPY_H  # 20.0 -> Z = 18.0..38.0
 
-    shell = extrude(RectangleRounded(39.0, 39.0, radius=6.0), amount=h_tot).move(Location((0, 0, z0)))
-    cavity = extrude(RectangleRounded(34.5, 34.5, radius=4.5), amount=h_tot - 2.4).move(Location((0, 0, z0 - 0.5)))
+    shell = extrude(RectangleRounded(42.0, 42.0, radius=6.0), amount=h_tot).move(Location((0, 0, z0)))
+    cavity = extrude(RectangleRounded(37.5, 37.5, radius=4.5), amount=h_tot - 2.4).move(Location((0, 0, z0 - 0.5)))
     canopy = shell - cavity
 
-    # 4 full-height corner mounting bosses at (+/-15.8, +/-15.8) -> zero floating overhangs!
+    # 4 full-height corner bosses at (+/-17.2, +/-17.2) -> zero floating overhangs
     for cx in (-CANOPY_XY, CANOPY_XY):
         for cy in (-CANOPY_XY, CANOPY_XY):
             canopy = canopy + Location((cx, cy, z0)) * Cylinder(4.0, h_tot, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Front camera mount boss block (Y = +19.5..+25.0, Z = 27.5..36.0)
-    canopy = canopy + Location((0, 22.0, z0 + h_tot - 8.5)) * Box(24.0, 6.5, 8.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # Front camera mount boss block (Y = +21.0..+26.5, Z = 29.5..38.0)
+    canopy = canopy + Location((0, 23.5, z0 + h_tot - 8.5)) * Box(24.0, 6.5, 8.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Internal XIAO ESP32S3 Sense cradle rails on underside of roof (XIAO is 17.5 wide x 21.0 long)
+    # Internal XIAO ESP32S3 Sense cradle rails on underside of roof (17.5 wide x 21.0 long)
     for sx in (-10.0, 10.0):
-        canopy = canopy + Location((sx, -1.0, z0 + h_tot - 9.5)) * Box(2.2, 22.0, 7.1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        canopy = canopy + Location((sx, 0.0, z0 + h_tot - 9.5)) * Box(2.2, 22.0, 7.1, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # --- SUBTRACT HOLES & COOLING / ACCESS WINDOWS ---
+    # --- HOLES & WINDOWS ---
     for cx in (-CANOPY_XY, CANOPY_XY):
         for cy in (-CANOPY_XY, CANOPY_XY):
-            hole = Location((cx, cy, z0 - 0.5)) * Cylinder(M2_CLEAR_D / 2.0, 5.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-            access = Location((cx, cy, z0 + 3.2)) * Cylinder(2.5, h_tot, align=(Align.CENTER, Align.CENTER, Align.MIN))
-            canopy = canopy - hole - access
+            canopy = canopy - Location((cx, cy, z0 - 0.5)) * Cylinder(M2_CLEAR_D / 2.0, 5.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            canopy = canopy - Location((cx, cy, z0 + 3.2)) * Cylinder(2.5, h_tot, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Side cooling + FC SH1.0 4-pin USB adapter access windows (20 x 9.5 mm)
+    # Side cooling + SpeedyBee USB-C access windows (22 x 10.5 mm)
     for side in (-1, 1):
-        canopy = canopy - Location((side * 18.5, 0.0, z0 + 3.5)) * Box(6.0, 20.0, 9.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        canopy = canopy - Location((side * 20.0, 0.0, z0 + 3.5)) * Box(6.0, 22.0, 10.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Wide rear USB-C + microSD insertion + U.FL antenna exit window (18 x 11.5 mm)
-    canopy = canopy - Location((0.0, -18.5, z0 + 3.0)) * Box(18.0, 6.0, 11.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # Rear XIAO USB-C + microSD + U.FL antenna access window (19 x 12.5 mm)
+    canopy = canopy - Location((0.0, -20.0, z0 + 3.0)) * Box(19.0, 6.0, 12.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Front OV2640 FPC ribbon cable pass-through slot
-    canopy = canopy - Location((0.0, 18.5, z0 + 3.5)) * Box(14.0, 6.0, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # Front OV2640 FPC ribbon slot
+    canopy = canopy - Location((0.0, 20.0, z0 + 3.5)) * Box(14.0, 6.0, 7.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # Top roof ventilation slots (3x)
-    for ty in (-8.0, 0.0, 8.0):
-        tsk = Location((0.0, ty, z0 + h_tot - 3.5)) * SlotOverall(18.0, 3.2)
+    # Top ventilation slots (3x)
+    for ty in (-8.5, 0.0, 8.5):
+        tsk = Location((0.0, ty, z0 + h_tot - 3.5)) * SlotOverall(20.0, 3.2)
         canopy = canopy - extrude(tsk, amount=4.0)
 
-    # 2x M2 blind heat-set insert holes on top of front camera deck (Z=36.0 down 5.0 mm, Ø3.20 mm straight)
+    # 2x M2 blind insert holes on front camera deck (Z=38.0 down 5.0 mm, Ø3.20 mm)
     for kx in (-8.0, 8.0):
-        canopy = canopy - Location((kx, 22.0, z0 + h_tot - M2_INSERT_DEPTH)) * Cylinder(
+        canopy = canopy - Location((kx, 23.5, z0 + h_tot - M2_INSERT_DEPTH)) * Cylinder(
             M2_INSERT_D / 2.0, M2_INSERT_DEPTH + 0.5, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
 
@@ -280,26 +243,25 @@ def build_top_canopy() -> Part:
 
 
 def build_camera_mount() -> Part:
-    """Angled (10 deg downward) OV2640 camera bracket mounted to front of Top Canopy at Z=36.0."""
-    z_base = DUCT_H + CANOPY_H  # 36.0
-    flange = Location((0, 22.0, z_base)) * Box(24.0, 6.5, 2.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
-
+    """Angled (10 deg downward) OV2640 camera bracket mounted to front of Top Canopy at Z=38.0."""
+    z_base = DUCT_H + CANOPY_H  # 38.0
+    flange = Location((0, 23.5, z_base)) * Box(24.0, 6.5, 2.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
     shroud = (
-        Location((0, 26.7, z_base + 7.2))
+        Location((0, 28.2, z_base + 7.2))
         * Rotation(-10.0, 0, 0)
         * Box(13.5, 9.0, 13.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
     )
-    shroud = shroud - Location((0, 26.7, z_base - 10.0)) * Box(20.0, 20.0, 20.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
-    gusset = Location((0, 24.3, z_base)) * Box(13.5, 5.0, 8.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    shroud = shroud - Location((0, 28.2, z_base - 10.0)) * Box(20.0, 20.0, 20.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    gusset = Location((0, 25.8, z_base)) * Box(13.5, 5.0, 8.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     cam_mnt = flange + shroud + gusset
 
     pocket = (
-        Location((0, 25.7, z_base + 7.2))
+        Location((0, 27.2, z_base + 7.2))
         * Rotation(-10.0, 0, 0)
         * Box(9.0, 8.0, 9.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
     )
     lens_hole = (
-        Location((0, 29.3, z_base + 6.7))
+        Location((0, 30.8, z_base + 6.7))
         * Rotation(-10.0, 0, 0)
         * Rotation(90.0, 0, 0)
         * Cylinder(4.0, 8.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
@@ -307,65 +269,85 @@ def build_camera_mount() -> Part:
     cam_mnt = cam_mnt - pocket - lens_hole
 
     for kx in (-8.0, 8.0):
-        cam_mnt = cam_mnt - Location((kx, 22.0, z_base - 0.5)) * Cylinder(
-            M2_CLEAR_D / 2.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
+        cam_mnt = cam_mnt - Location((kx, 23.5, z_base - 0.5)) * Cylinder(M2_CLEAR_D / 2.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     cam_mnt.label = "P_Camera_Mount"
     return cam_mnt
 
 
 def build_battery_tray() -> Part:
-    """Under-slung battery cradle sized for verified RDQ 2S 650mAh LiHV (63 x 17 x 16 mm).
-    Inner pocket: 19.0 mm wide x 18.0 mm tall (+2.0 mm strap clearance), open ends for 63 mm pack + XT30 lead.
-    Bolts to Main Frame underside at (+/-13.0, +/-24.0) with 4x M3x8 SHCS."""
-    tray = extrude(RectangleRounded(34.0, 56.0, radius=4.5), amount=3.0).move(Location((0, 0, -3.0)))
+    """Under-slung battery cradle + landing skids sized for Tattu R-Line 3S 550mAh LiHV (67.6 x 15.8 x 21.3 mm).
+    Centered at Y = -7.0 mm to balance CG at (0,0) and give MTF-01 unobstructed 42 deg FoV.
+    Inner pocket: 18.5 mm wide x 23.5 mm tall (+2.2 mm strap clearance); landing skids sit at Z = -28.9 mm."""
+    tray = extrude(Location((0.0, BATT_CENTER_Y)) * RectangleRounded(33.0, 52.0, radius=4.5), amount=3.0).move(Location((0, 0, -3.0)))
 
-    # 2 side walls: inner span = 19.0 mm (X = +/-9.5), wall = 2.25 mm -> center at +/-10.625 mm
-    wall_h = -3.0 - BATT_TRAY_ZMIN  # 20.4 mm
-    for sx in (-10.625, 10.625):
-        tray = tray + Location((sx, 0.0, BATT_TRAY_ZMIN)) * Box(2.25, 52.0, wall_h, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # 2 side walls: inner span = 18.5 mm (X = +/-9.25), wall = 2.25 mm -> center at +/-10.375 mm
+    wall_h = -3.0 - BATT_TRAY_ZMIN  # 25.9 mm
+    for sx in (-10.375, 10.375):
+        tray = tray + Location((sx, BATT_CENTER_Y, BATT_TRAY_ZMIN)) * Box(2.25, 48.0, wall_h, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # 3 bottom cross-bars (Z = -23.4..-21.0 -> 18.0 mm inner vertical pocket for 16.0 mm tall pack!)
-    for ry in (-20.0, 0.0, 20.0):
-        tray = tray + Location((0.0, ry, BATT_TRAY_ZMIN)) * Box(23.5, 6.0, 2.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # 3 bottom cross-bars (Z = -28.9..-26.5 -> 23.5 mm inner height for 21.3 mm 3S pack!)
+    for dy in (-18.0, 0.0, 18.0):
+        tray = tray + Location((0.0, BATT_CENTER_Y + dy, BATT_TRAY_ZMIN)) * Box(23.0, 6.0, 2.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-    # 4x M3 nominal clearance holes at (+/-13.0, +/-24.0)
+    # 4x M3 nominal holes at (+/-12.5, +14.0 / -28.0)
     for bx in (-BATT_X, BATT_X):
-        for by in (-BATT_Y, BATT_Y):
+        for by in (BATT_Y_FWD, BATT_Y_AFT):
             tray = tray - Location((bx, by, -3.5)) * Cylinder(M3_CLEAR_D / 2.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     # Center weight-relief cutout
-    tray = tray - Location((0, 0, -3.5)) * Box(14.0, 36.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    tray = tray - Location((0, BATT_CENTER_Y, -3.5)) * Box(13.5, 32.0, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     # 16 x 2.8 mm Velcro strap slots
-    for sx in (-10.625, 10.625):
-        tray = tray - Location((sx, 0.0, -13.0)) * Box(4.0, 16.0, 2.8, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    for sx in (-10.375, 10.375):
+        tray = tray - Location((sx, BATT_CENTER_Y, -15.5)) * Box(4.0, 16.0, 2.8, align=(Align.CENTER, Align.CENTER, Align.CENTER))
 
     tray.label = "P_Battery_Tray"
     return tray
 
 
 # ---------------------------------------------------------------------------
-# Electronics Models (Verified Official Envelopes)
+# Electronics Models (Rev 3 Verified Official Envelopes)
 # ---------------------------------------------------------------------------
 
 def build_aio_fc() -> Part:
-    """BetaFPV F4 2-3S 20A AIO FC V1 (30 x 30 mm PCB, exact 26.0 x 26.0 mm holes, SH1.0 USB)."""
-    pcb = extrude(RectangleRounded(30.0, 30.0, radius=3.0), amount=1.6)
-    mcu = Location((0, 0, 1.6)) * Box(14.0, 14.0, 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    sh1 = Location((0, -13.5, 1.6)) * Box(6.0, 4.5, 3.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    fc = pcb + mcu + sh1
-    for x in (-13.0, 13.0):
-        for y in (-13.0, 13.0):
+    """SpeedyBee F405 AIO 40A (33.0 x 33.0 x 8.0 mm with CNC heatsink, 25.5 x 25.5 mm diamond mount, USB-C)."""
+    pcb = extrude(RectangleRounded(33.0, 33.0, radius=3.5), amount=1.6)
+    heatsink = Location((0, 0, 1.6)) * Box(20.0, 20.0, 5.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    usbc = Location((0, -14.5, 1.6)) * Box(9.0, 7.0, 3.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    fc = pcb + heatsink + usbc
+    for x in (-12.75, 12.75):
+        for y in (-12.75, 12.75):
             fc = fc - Location((x, y, -0.5)) * Cylinder(1.1, 3.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     fc = Rotation(0, 0, 45.0) * fc
-    fc.label = "E_AIO_FC_BetaFPV_F4_20A"
+    fc.label = "E_AIO_FC_SpeedyBee_F405_40A"
     return fc
 
 
+def build_mtf01() -> Part:
+    """MicoAir MTF-01 Optical Flow + 8m LiDAR (29.3 Y x 17.0 X x 14.5 Z, 24.3x12.0 mm holes, connector +Y)."""
+    pcb = extrude(RectangleRounded(17.0, 29.3, radius=2.0), amount=1.6)
+    # Optical flow lens + ToF LiDAR optics pointing DOWN (-Z)
+    optics = Location((0, -3.0, -12.9)) * Box(12.0, 16.0, 12.9, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    conn = Location((0, 11.5, -4.5)) * Box(8.0, 5.0, 4.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    mtf = pcb + optics + conn
+    for x in (-MTF_DX, MTF_DX):
+        for y in (-MTF_DY, MTF_DY):
+            mtf = mtf - Location((x, y, -0.5)) * Cylinder(1.25, 3.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    mtf.label = "E_MicoAir_MTF01_FlowLiDAR"
+    return mtf
+
+
+def build_ep2_rx() -> Part:
+    """HappyModel EP2 TCXO 2.4GHz ELRS Nano RX (10.0 x 10.0 x 6.0 mm ceramic antenna)."""
+    pcb = Box(10.0, 10.0, 1.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    ant = Location((0, 0, 1.2)) * Box(4.5, 4.5, 4.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    rx = pcb + ant
+    rx.label = "E_HappyModel_EP2_ELRS"
+    return rx
+
+
 def build_motor_1103() -> Part:
-    """T-Motor M1103 8000KV (verified Ø14.4 x 10.0 mm body + Ø1.5 x 4.0 mm shaft = 14.0 mm)."""
     base = Cylinder(6.8, 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     bell = Location((0, 0, 2.0)) * Cylinder(7.2, 8.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     shaft = Location((0, 0, 10.0)) * Cylinder(0.75, 4.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -375,15 +357,9 @@ def build_motor_1103() -> Part:
 
 
 def build_prop_2512() -> Part:
-    """Gemfan Hurricane 2512 2.5" (63.5 mm) tri-blade propeller (1.5 mm press-fit)."""
     prop = Cylinder(3.5, 4.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     for k in range(3):
-        blade = (
-            Rotation(0, 0, k * 120.0)
-            * Location((16.5, 0, 2.1))
-            * Rotation(14.0, 0, 0)
-            * Box(30.0, 7.5, 1.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
-        )
+        blade = Rotation(0, 0, k * 120.0) * Location((16.5, 0, 2.1)) * Rotation(14.0, 0, 0) * Box(30.0, 7.5, 1.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
         prop = prop + blade
     prop = prop - Location((0, 0, -0.5)) * Cylinder(0.75, 5.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
     prop.label = "E_Prop_2512_3Blade"
@@ -391,7 +367,6 @@ def build_prop_2512() -> Part:
 
 
 def build_xiao_esp32s3() -> Part:
-    """Seeed Studio XIAO ESP32S3 Sense (verified 17.5 x 21.0 x 9.0 mm stacked with B2B Sense shield)."""
     pcb = Box(17.5, 21.0, 7.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     usbc = Location((0, -9.5, 1.5)) * Box(8.9, 5.0, 3.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     sd = Location((0, 1.5, 7.2)) * Box(12.0, 14.0, 1.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -408,21 +383,10 @@ def build_ov2640_cam() -> Part:
     return cam
 
 
-def build_vl53l1x() -> Part:
-    """Adafruit VL53L1X #3967 (verified 25.5 x 17.5 x 4.6 mm)."""
-    pcb = extrude(RectangleRounded(25.5, 17.5, radius=2.5), amount=1.6)
-    sensor = Location((0, 0, -1.6)) * Box(4.9, 2.5, 1.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    tof = pcb + sensor
-    for x in (-TOF_HOLE_DX, TOF_HOLE_DX):
-        tof = tof - Location((x, 0, -0.5)) * Cylinder(1.25, 3.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    tof.label = "E_VL53L1X_ToF"
-    return tof
-
-
-def build_lipo_2s() -> Part:
-    """RDQ Series 7.6V 2S 650mAh 60C LiHV (verified 17.0 x 63.0 x 16.0 mm)."""
-    batt = Box(17.0, 63.0, 16.0, align=(Align.CENTER, Align.CENTER, Align.CENTER))
-    batt.label = "E_LiPo_2S_650mAh"
+def build_lipo_3s() -> Part:
+    """Tattu R-Line 550mAh 3S 95C 11.4V LiHV Long Pack (verified 15.8 W x 67.6 L x 21.3 H mm)."""
+    batt = Box(15.8, 67.6, 21.3, align=(Align.CENTER, Align.CENTER, Align.CENTER))
+    batt.label = "E_LiPo_3S_550mAh"
     return batt
 
 
@@ -430,25 +394,18 @@ def build_lipo_2s() -> Part:
 # Standard Hardware
 # ---------------------------------------------------------------------------
 
-def build_shcs(dia: float, length: float, head_d: float, head_h: float, name: str) -> Part:
-    bolt = (
-        Location((0, 0, -length)) * Cylinder(dia / 2.0, length, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        + Cylinder(head_d / 2.0, head_h, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    )
-    bolt.label = name
-    return bolt
+def build_shcs(dia, length, head_d, head_h, name) -> Part:
+    b = Location((0, 0, -length)) * Cylinder(dia / 2.0, length, align=(Align.CENTER, Align.CENTER, Align.MIN)) + Cylinder(head_d / 2.0, head_h, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    b.label = name
+    return b
 
-def build_washer(id_d: float, od_d: float, thk: float, name: str) -> Part:
-    w = Cylinder(od_d / 2.0, thk, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Location((0, 0, -0.2)) * Cylinder(
-        id_d / 2.0, thk + 0.4, align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
+def build_washer(id_d, od_d, thk, name) -> Part:
+    w = Cylinder(od_d / 2.0, thk, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Location((0, 0, -0.2)) * Cylinder(id_d / 2.0, thk + 0.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
     w.label = name
     return w
 
-def build_heat_insert(id_d: float, od_d: float, length: float, name: str) -> Part:
-    ins = Cylinder(od_d / 2.0, length, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Location((0, 0, -0.2)) * Cylinder(
-        id_d / 2.0, length + 0.4, align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
+def build_heat_insert(id_d, od_d, length, name) -> Part:
+    ins = Cylinder(od_d / 2.0, length, align=(Align.CENTER, Align.CENTER, Align.MIN)) - Location((0, 0, -0.2)) * Cylinder(id_d / 2.0, length + 0.4, align=(Align.CENTER, Align.CENTER, Align.MIN))
     ins.label = name
     return ins
 
@@ -459,7 +416,7 @@ def build_3mf_from_stls(stl_entries, out_3mf: Path):
     ET.register_namespace("", model_ns)
     model = ET.Element(f"{{{model_ns}}}model", unit="millimeter")
     meta = ET.SubElement(model, f"{{{model_ns}}}metadata", name="Title")
-    meta.text = "IndoorScan-25 PLA Print Plate (Bambu P2S, 0.4mm nozzle, 0 supports)"
+    meta.text = "IndoorScan-25 Rev 3 (Hover-Assisted ArduPilot) PLA Print Plate — Bambu P2S 0.4mm, 0 Supports"
     resources = ET.SubElement(model, f"{{{model_ns}}}resources")
     build = ET.SubElement(model, f"{{{model_ns}}}build")
 
@@ -510,18 +467,25 @@ def build_3mf_from_stls(stl_entries, out_3mf: Path):
 
 
 def main():
+    # Clean old Rev 2 replaced parts
+    for old in ("E_AIO_FC_BetaFPV_F4_20A.step", "E_VL53L1X_ToF.step", "E_LiPo_2S_650mAh.step"):
+        p = PARTS_DIR / old
+        if p.exists():
+            p.unlink()
+
     p_frame = build_frame_main()
     p_canopy = build_top_canopy()
     p_cam = build_camera_mount()
     p_batt = build_battery_tray()
 
     e_fc = build_aio_fc()
+    e_mtf = build_mtf01()
+    e_rx = build_ep2_rx()
     e_motor = build_motor_1103()
     e_prop = build_prop_2512()
     e_xiao = build_xiao_esp32s3()
     e_cam = build_ov2640_cam()
-    e_tof = build_vl53l1x()
-    e_lipo = build_lipo_2s()
+    e_lipo = build_lipo_3s()
 
     h_m2x4 = build_shcs(2.0, 4.0, 3.8, 2.0, "H_M2x4_SHCS")
     h_m2x6 = build_shcs(2.0, 6.0, 3.8, 2.0, "H_M2x6_SHCS")
@@ -534,7 +498,7 @@ def main():
 
     all_parts = [
         p_frame, p_canopy, p_cam, p_batt,
-        e_fc, e_motor, e_prop, e_xiao, e_cam, e_tof, e_lipo,
+        e_fc, e_mtf, e_rx, e_motor, e_prop, e_xiao, e_cam, e_lipo,
         h_m2x4, h_m2x6, h_m2x8, h_m3x8, h_m2_w, h_m3_w, h_m2_ins, h_m3_ins,
     ]
     for part in all_parts:
@@ -549,6 +513,8 @@ def main():
     c_cam = Color(0.95, 0.45, 0.12)
     c_batt = Color(0.22, 0.25, 0.30)
     c_pcb = Color(0.08, 0.38, 0.18)
+    c_mtf = Color(0.38, 0.18, 0.68)
+    c_rx = Color(0.75, 0.18, 0.22)
     c_motor = Color(0.55, 0.58, 0.62)
     c_prop = Color(0.15, 0.15, 0.18)
     c_lipo = Color(0.10, 0.10, 0.12)
@@ -562,13 +528,13 @@ def main():
         return inst
 
     motor_coords = [
-        ( MOTOR_XY,  MOTOR_XY, "M2_FR"),
-        (-MOTOR_XY,  MOTOR_XY, "M4_FL"),
-        (-MOTOR_XY, -MOTOR_XY, "M3_RL"),
-        ( MOTOR_XY, -MOTOR_XY, "M1_RR"),
+        ( MOTOR_XY,  MOTOR_XY, "M1_FR"),
+        (-MOTOR_XY,  MOTOR_XY, "M3_FL"),
+        (-MOTOR_XY, -MOTOR_XY, "M2_RL"),
+        ( MOTOR_XY, -MOTOR_XY, "M4_RR"),
     ]
-    z_top = DUCT_H + CANOPY_H  # 36.0
-    lipo_z = -12.0             # Z = -20.0..-4.0 (1.0 mm clear of top plate at -3.0 and bottom ribs at -21.0!)
+    z_top = DUCT_H + CANOPY_H  # 38.0
+    lipo_z = -14.8             # Z = -25.45..-4.15 (1.15 mm clear of top plate -3.0 and 1.05 mm clear of bottom ribs -26.5!)
 
     folder_printed = Compound(label="Printed Parts", children=[
         styled(p_frame, Location(), c_frame, "P_Frame_Main"),
@@ -578,18 +544,19 @@ def main():
     ])
 
     elec_children = [
-        styled(e_fc, Location((0, 0, FC_BOSS_H)), c_pcb, "E_AIO_FC_BetaFPV_F4_20A"),
-        styled(e_xiao, Location((0, -1.0, 21.5)), c_pcb, "E_XIAO_ESP32S3_Sense"),
-        styled(e_cam, Location((0, 26.3, z_top + 7.2)) * Rotation(-10.0, 0, 0), c_lipo, "E_OV2640_Camera"),
-        styled(e_tof, Location((0, TOF_Y, -1.6)), Color(0.12, 0.12, 0.45), "E_VL53L1X_ToF"),
-        styled(e_lipo, Location((0, 0, lipo_z)), c_lipo, "E_LiPo_2S_650mAh"),
+        styled(e_fc, Location((0, 0, FC_BOSS_H)), c_pcb, "E_AIO_FC_SpeedyBee_F405_40A"),
+        styled(e_xiao, Location((0, 0.0, 23.5)), c_pcb, "E_XIAO_ESP32S3_Sense"),
+        styled(e_rx, Location((0, -13.5, 19.0)), c_rx, "E_HappyModel_EP2_ELRS"),
+        styled(e_cam, Location((0, 27.8, z_top + 7.2)) * Rotation(-10.0, 0, 0), c_lipo, "E_OV2640_Camera"),
+        styled(e_mtf, Location((0, MTF_Y, -1.6)), c_mtf, "E_MicoAir_MTF01_FlowLiDAR"),
+        styled(e_lipo, Location((0, BATT_CENTER_Y, lipo_z)), c_lipo, "E_LiPo_3S_550mAh"),
     ]
     for mx, my, tag in motor_coords:
         elec_children.append(styled(e_motor, Location((mx, my, MOTOR_PAD_THK)), c_motor, f"E_Motor_{tag}"))
         elec_children.append(styled(e_prop, Location((mx, my, MOTOR_PAD_THK + 10.0)), c_prop, f"E_Prop_{tag}"))
     folder_elec = Compound(label="Electronics", children=elec_children)
 
-    # Bolts-Nuts-Washers (16x M2x4 + 4x M2x6 + 8x M2x8 + 4x M3x8 = 32 bolts, 12 washers)
+    # Bolts-Nuts-Washers (16x M2x4 + 6x M2x6 + 8x M2x8 + 4x M3x8 = 34 bolts, 14 washers)
     bnw = []
     for mx, my, tag in motor_coords:
         for k in range(4):
@@ -601,26 +568,33 @@ def main():
     for idx, (cx, cy) in enumerate([(CANOPY_XY, CANOPY_XY), (-CANOPY_XY, CANOPY_XY), (-CANOPY_XY, -CANOPY_XY), (CANOPY_XY, -CANOPY_XY)], 1):
         bnw.append(styled(h_m2x8, Location((cx, cy, DUCT_H + 3.2)), c_steel, f"H_M2x8_Canopy_{idx}"))
     for idx, kx in enumerate((-8.0, 8.0), 1):
-        bnw.append(styled(h_m2_w, Location((kx, 22.0, z_top + 2.4)), c_motor, f"H_M2_Washer_Cam_{idx}"))
-        bnw.append(styled(h_m2x6, Location((kx, 22.0, z_top + 2.7)), c_steel, f"H_M2x6_Cam_{idx}"))
-    for idx, tx in enumerate((-TOF_HOLE_DX, TOF_HOLE_DX), 1):
-        bnw.append(styled(h_m2_w, Location((tx, TOF_Y, -1.9)), c_motor, f"H_M2_Washer_ToF_{idx}"))
-        bnw.append(styled(h_m2x6, Location((tx, TOF_Y, -1.9)) * Rotation(180, 0, 0), c_steel, f"H_M2x6_ToF_{idx}"))
-    for idx, (bx, by) in enumerate([(BATT_X, BATT_Y), (-BATT_X, BATT_Y), (-BATT_X, -BATT_Y), (BATT_X, -BATT_Y)], 1):
+        bnw.append(styled(h_m2_w, Location((kx, 23.5, z_top + 2.4)), c_motor, f"H_M2_Washer_Cam_{idx}"))
+        bnw.append(styled(h_m2x6, Location((kx, 23.5, z_top + 2.7)), c_steel, f"H_M2x6_Cam_{idx}"))
+    mtf_i = 0
+    for mx_off in (-MTF_DX, MTF_DX):
+        for my_off in (-MTF_DY, MTF_DY):
+            mtf_i += 1
+            bnw.append(styled(h_m2_w, Location((mx_off, MTF_Y + my_off, -1.9)), c_motor, f"H_M2_Washer_MTF_{mtf_i}"))
+            bnw.append(styled(h_m2x6, Location((mx_off, MTF_Y + my_off, -1.9)) * Rotation(180, 0, 0), c_steel, f"H_M2x6_MTF_{mtf_i}"))
+    for idx, (bx, by) in enumerate([(BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_AFT), (BATT_X, BATT_Y_AFT)], 1):
         bnw.append(styled(h_m3_w, Location((bx, by, -3.5)), c_motor, f"H_M3_Washer_Batt_{idx}"))
         bnw.append(styled(h_m3x8, Location((bx, by, -3.5)) * Rotation(180, 0, 0), c_steel, f"H_M3x8_Batt_{idx}"))
     folder_bnw = Compound(label="Bolts-Nuts-Washers", children=bnw)
 
+    # Heat Inserts (14x M2x4x3.2 + 4x M3x4x4.2 = 18 inserts)
     ins = []
     for idx, (fx, fy) in enumerate([(FC_MOUNT_R, 0), (-FC_MOUNT_R, 0), (0, FC_MOUNT_R), (0, -FC_MOUNT_R)], 1):
         ins.append(styled(h_m2_ins, Location((fx, fy, FC_BOSS_H - 4.0)), c_brass, f"H_M2_Insert_FC_{idx}"))
     for idx, (cx, cy) in enumerate([(CANOPY_XY, CANOPY_XY), (-CANOPY_XY, CANOPY_XY), (-CANOPY_XY, -CANOPY_XY), (CANOPY_XY, -CANOPY_XY)], 1):
         ins.append(styled(h_m2_ins, Location((cx, cy, DUCT_H - 4.0)), c_brass, f"H_M2_Insert_Canopy_{idx}"))
     for idx, kx in enumerate((-8.0, 8.0), 1):
-        ins.append(styled(h_m2_ins, Location((kx, 22.0, z_top - 4.0)), c_brass, f"H_M2_Insert_Cam_{idx}"))
-    for idx, tx in enumerate((-TOF_HOLE_DX, TOF_HOLE_DX), 1):
-        ins.append(styled(h_m2_ins, Location((tx, TOF_Y, 0.0)), c_brass, f"H_M2_Insert_ToF_{idx}"))
-    for idx, (bx, by) in enumerate([(BATT_X, BATT_Y), (-BATT_X, BATT_Y), (-BATT_X, -BATT_Y), (BATT_X, -BATT_Y)], 1):
+        ins.append(styled(h_m2_ins, Location((kx, 23.5, z_top - 4.0)), c_brass, f"H_M2_Insert_Cam_{idx}"))
+    mtf_i = 0
+    for mx_off in (-MTF_DX, MTF_DX):
+        for my_off in (-MTF_DY, MTF_DY):
+            mtf_i += 1
+            ins.append(styled(h_m2_ins, Location((mx_off, MTF_Y + my_off, 0.0)), c_brass, f"H_M2_Insert_MTF_{mtf_i}"))
+    for idx, (bx, by) in enumerate([(BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_FWD), (-BATT_X, BATT_Y_AFT), (BATT_X, BATT_Y_AFT)], 1):
         ins.append(styled(h_m3_ins, Location((bx, by, 0.0)), c_brass, f"H_M3_Insert_Batt_{idx}"))
     folder_ins = Compound(label="Heat Inserts", children=ins)
 
@@ -629,17 +603,19 @@ def main():
     export_step(top_asm, str(asm_path))
     print(f"Exported assembly: {asm_path} ({asm_path.stat().st_size / 1024:.1f} KB)")
 
-    # Interference checks
+    # 12 Solid Interference Checks
     pairs = [
         ("Frame vs Canopy", p_frame, p_canopy),
         ("Frame vs BatteryTray", p_frame, p_batt),
-        ("Frame vs AIO_FC", p_frame, e_fc.moved(Location((0, 0, FC_BOSS_H)))),
-        ("Frame vs LiPo", p_frame, e_lipo.moved(Location((0, 0, lipo_z)))),
-        ("Frame vs ToF", p_frame, e_tof.moved(Location((0, TOF_Y, -1.6)))),
-        ("Canopy vs AIO_FC", p_canopy, e_fc.moved(Location((0, 0, FC_BOSS_H)))),
-        ("Canopy vs XIAO", p_canopy, e_xiao.moved(Location((0, -1.0, 21.5)))),
+        ("Frame vs SpeedyBee_FC", p_frame, e_fc.moved(Location((0, 0, FC_BOSS_H)))),
+        ("Frame vs LiPo_3S", p_frame, e_lipo.moved(Location((0, BATT_CENTER_Y, lipo_z)))),
+        ("Frame vs MTF01", p_frame, e_mtf.moved(Location((0, MTF_Y, -1.6)))),
+        ("LiPo_3S vs MTF01", e_lipo.moved(Location((0, BATT_CENTER_Y, lipo_z))), e_mtf.moved(Location((0, MTF_Y, -1.6)))),
+        ("Canopy vs SpeedyBee_FC", p_canopy, e_fc.moved(Location((0, 0, FC_BOSS_H)))),
+        ("Canopy vs XIAO", p_canopy, e_xiao.moved(Location((0, 0.0, 23.5)))),
+        ("Canopy vs EP2_RX", p_canopy, e_rx.moved(Location((0, -13.5, 19.0)))),
         ("Canopy vs CameraMount", p_canopy, p_cam),
-        ("BatteryTray vs LiPo", p_batt, e_lipo.moved(Location((0, 0, lipo_z)))),
+        ("BatteryTray vs LiPo_3S", p_batt, e_lipo.moved(Location((0, BATT_CENTER_Y, lipo_z)))),
         ("Frame vs Prop_FR", p_frame, e_prop.moved(Location((MOTOR_XY, MOTOR_XY, MOTOR_PAD_THK + 10.0)))),
     ]
     for name, a, b in pairs:
@@ -660,7 +636,7 @@ def main():
     p_batt_stl = STL_TMP / "P_Battery_Tray.stl"
     export_stl(p_batt_print, str(p_batt_stl), tolerance=0.05)
 
-    p_cam_print = p_cam.moved(Location((0, -22.0, -z_top)))
+    p_cam_print = p_cam.moved(Location((0, -23.5, -z_top)))
     p_cam_stl = STL_TMP / "P_Camera_Mount.stl"
     export_stl(p_cam_print, str(p_cam_stl), tolerance=0.05)
 
@@ -671,7 +647,7 @@ def main():
         ("P_Battery_Tray", p_batt_stl, (215.0, 150.0, 0.0)),
         ("P_Camera_Mount", p_cam_stl, (215.0, 210.0, 0.0)),
     ], out_3mf)
-    print(f"Exported verified 3MF: {out_3mf} ({out_3mf.stat().st_size / 1024:.1f} KB)")
+    print(f"Exported verified Rev 3 3MF: {out_3mf} ({out_3mf.stat().st_size / 1024:.1f} KB)")
 
 if __name__ == "__main__":
     main()

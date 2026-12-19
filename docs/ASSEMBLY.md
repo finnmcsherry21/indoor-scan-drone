@@ -1,87 +1,78 @@
-# Assembly, Printing & Flashing Guide — IndoorScan-25
+# Assembly, Printing & Flashing Guide — IndoorScan-25 (Rev 3)
 
 ![4-Step Visual Assembly Sequence](assembly_steps.png)
 
 ## 1. 3D Printing (Bambu Lab P2S — Zero Supports)
 
-Open `CAD/IndoorScanDrone_P2S_PLA_0.4.3mf` in **Bambu Studio**. All 4 parts are already oriented flat on `Z = 0` inside the 256×256 mm bed with **zero unsupported overhangs** (all cooling windows and battery slots are ≤ 20 mm straight bridges, well under PLA's 30 mm limit).
+Open `CAD/IndoorScanDrone_P2S_PLA_0.4.3mf` in **Bambu Studio**. All 4 parts are verified watertight, laid flat on `Z = 0` inside `256 × 256 mm`, with **zero supports needed**.
 
 | Setting | Exact Value |
 |---|---|
 | Material | Bambu PLA Basic |
 | Nozzle / Layer Height | 0.4 mm nozzle / **0.20 mm** layer height |
-| Wall Loops | **4** (1.8 mm structural walls; ducts = 2.25 mm = 5 perimeters) |
-| Top / Bottom Shell Layers | **4** top / **4** bottom |
+| Wall Loops | **4** (ducts = 2.25 mm = 5 perimeters) |
+| Top / Bottom Shells | **4** top / **4** bottom |
 | Sparse Infill | **25% Gyroid** |
 | Supports | **OFF (None)** |
-| Brim | **Outer brim only (5 mm)** or painted mouse ears on `P_Frame_Main` |
-| Hole Fit | All CAD holes are nominal (`Ø2.00`, `Ø3.00`, `Ø3.20`, `Ø4.20 mm`). Use your calibrated **XY hole compensation** in Bambu Studio. |
+| Brim | **Outer brim (5 mm)** or painted mouse ears on `P_Frame_Main` |
+| Hole Fit | Nominal CAD holes (`Ø2.00`, `Ø3.00`, `Ø3.20`, `Ø4.20 mm`). Use calibrated **XY hole compensation** in Bambu Studio. |
 
 ---
 
-## 2. Heat-Set Insert Installation (Step 1)
+## 2. Heat-Set Insert Installation (Step 1 — 225 °C)
 
-Use the Q-Ming soldering iron + **INCLY M2 and M3 tips** set to **225 °C** (PLA). Press straight down under light weight until flush, then hold 2 seconds with a flat metal tool.
+Use Q-Ming soldering iron + **INCLY M2/M3 tips** at **225 °C** (PLA). Press straight until flush, hold flat 2 s.
 
 | Qty | Insert (Inventory) | CAD Hole (Nominal) | Part & Exact Location |
 |---:|---|---|---|
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× FC bosses at `(±18.385, 0)`, `(0, ±18.385)` (26×26 mm) (from **top**) |
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× Canopy pillars at `(±15.8, ±15.8)` (from **top**) |
-| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — Front nose ToF bay at `(±10.16, +37.0)` (from **bottom**) |
-| 4 | `M3×4×4.2` Brass | Ø4.20 × 5.0 mm | `P_Frame_Main` — Belly battery bosses at `(±13.0, ±24.0)` (from **bottom**) |
-| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Top_Canopy` — Front camera deck at `(±8.0, +22.0)` (from **top**) |
+| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× FC bosses at `(±18.03, 0)`, `(0, ±18.03)` (25.5×25.5 mm, from **top**) |
+| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× Canopy pillars at `(±17.2, ±17.2)` (from **top**) |
+| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — Front nose MTF-01 bay at `(±6.0, 44.0±12.15)` (from **bottom**) |
+| 4 | `M3×4×4.2` Brass | Ø4.20 × 5.0 mm | `P_Frame_Main` — Belly battery bosses at `(±12.5, +14.0)`, `(±12.5, -28.0)` (from **bottom**) |
+| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Top_Canopy` — Front camera deck at `(±8.0, +23.5)` (from **top**) |
 
-**Total: 12× `M2×4×3.2` + 4× `M3×4×4.2` = 16 inserts.**
+**Total: 14× `M2×4×3.2` + 4× `M3×4×4.2` = 18 inserts (all in inventory).**
 
 ---
 
 ## 3. Mechanical Assembly (Steps 2–4)
 
-Refer to `CAD/Assembly_Exploded.png` for callout numbers `[1]–[10]`. Do not overtighten bolts into PLA.
+Refer to `CAD/Assembly_Exploded.png` callouts `[1]–[10]`.
 
-| Step | Subassembly | Exact Fasteners (All in Inventory) | Notes |
+| Step | Subassembly | Exact Fasteners (All in Inventory) | Critical Notes |
 |---:|---|---|---|
-| **2a** | 4× `1103 8000KV` Motors → `P_Frame_Main` | **16× `M2×4` SHCS** (4/motor, Ø9 mm pattern, 1.5 mm hex) | Insert from **bottom** of 2.2 mm motor pads. Do not use longer than M2×4 (hits stator). |
-| **2b** | `BetaFPV F4 20A AIO` → `P_Frame_Main` | **4× `M2×8` SHCS** + **4× `M2` flat washers** | Diamond orientation (arrow pointing `+Y` front). Washers under heads to protect PCB. |
-| **2c** | `Adafruit VL53L1X` → `P_Frame_Main` nose | **2× `M2×6` SHCS** + **2× `M2` flat washers** | **Peel off the yellow/clear protective film on the VL53L1X lens!** Sensor faces straight down through 12×8 mm nose window (unobstructed 27° FoV). |
-| **3a** | `P_Battery_Tray` → `P_Frame_Main` belly | **4× `M3×8` SHCS** + **4× `M3` flat washers** | Bolt from bottom (2.5 mm hex). Thread 15 mm Velcro strap through side slots. |
-| **3b** | `XIAO ESP32S3 Sense` → `P_Top_Canopy` | Press-fit between internal canopy rails | USB-C, microSD slot, and U.FL Wi-Fi antenna exit **rear (`-Y`)** through the 18×11.5 mm cutout (accessible without removing canopy); camera ribbon exits front (`+Y`). |
+| **2a** | 4× `T-Motor M1103 8000KV` → `P_Frame_Main` | **16× `M2×4` SHCS** (4/motor, Ø9 mm) | Insert from **bottom** of 2.2 mm pad (1.5 mm hex). Never exceed M2×4. |
+| **2b** | `SpeedyBee F405 AIO 40A` → `P_Frame_Main` | **4× `M2×8` SHCS** + **4× `M2` flat washers** | FC arrow pointing `+Y` front; USB-C accessible through side canopy window. |
+| **2c** | `MicoAir MTF-01` → `P_Frame_Main` nose | **4× `M2×6` SHCS** + **4× `M2` flat washers** | **CRITICAL:** Mount optics straight **DOWN** with 4-pin connector facing **FORWARD (`+Y`)** for ArduPilot! |
+| **3a** | `P_Battery_Tray` → `P_Frame_Main` belly | **4× `M3×8` SHCS** + **4× `M3` flat washers** | Bolt from bottom (2.5 mm hex). Offset `-7.0 mm` Y balances CG at `(0,0)`. |
+| **3b** | `XIAO ESP32S3 Sense` + `EP2 ELRS` → Canopy | Press-fit XIAO in rails; double-side tape EP2 in rear bay | XIAO USB-C, microSD, and U.FL exit rear `-Y` cutout; OV2640 ribbon exits front `+Y`. |
 | **3c** | `P_Top_Canopy` → `P_Frame_Main` pillars | **4× `M2×8` SHCS** (1.5 mm hex) | Drop screws down corner access bores into pillar inserts. |
-| **4a** | `P_Camera_Mount` + OV2640 → `P_Top_Canopy` | **2× `M2×6` SHCS** + **2× `M2` flat washers** | Seat OV2640 module into 10° downward pocket; bolt bracket to canopy front deck. |
-| **4b** | 4× `Gemfan 2512` Props + `2S 650mAh` LiHV | Press-fit 1.5 mm shafts; strap battery | Verify CW on M1/M4 and CCW on M2/M3. Slide battery to center CG on X/Y origin. |
+| **4a** | `P_Camera_Mount` + OV2640 → `P_Top_Canopy` | **2× `M2×6` SHCS** + **2× `M2` flat washers** | Seat OV2640 in 10° downward pocket; bolt bracket to front canopy deck. |
+| **4b** | 4× `Gemfan 2512` Props + `Tattu 3S 550mAh` | Press-fit 1.5 mm shafts; 15 mm Velcro strap | Verify ArduPilot Quad-X props: `M1 FR=CCW`, `M2 RL=CCW`, `M3 FL=CW`, `M4 RR=CW`. |
 
-**Total Fasteners: 16× `M2×4`, 4× `M2×6`, 8× `M2×8`, 4× `M3×8` SHCS + 8× `M2` flat washers + 4× `M3` flat washers.**
+**Total Fasteners: 16× `M2×4`, 6× `M2×6`, 8× `M2×8`, 4× `M3×8` SHCS + 10× `M2` flat washers + 4× `M3` flat washers (all in inventory).**
 
 ---
 
 ## 4. Flashing XIAO ESP32S3 Sense (Arduino IDE — Exact Settings)
 
-1. Unplug the 2S LiHV battery. Connect USB-C directly to the **XIAO ESP32S3 Sense**.
-2. In **Arduino IDE** (`File → Preferences`), add Board Manager URL:
-   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
-3. Install board package **esp32 by Espressif Systems** (`>= 2.0.14` or `3.x`).
-4. Install library via Library Manager: **Adafruit VL53L1X** (accept dependencies).
-5. Open `firmware/drone_scanner/drone_scanner.ino` and set **Tools** to these **exact** values:
+1. **Unplug 3S LiHV battery.** Plug USB-C into XIAO ESP32S3 Sense.
+2. Add ESP32 Board URL: `https://espressif.github.io/arduino-esp32/package_esp32_index.json` and install **esp32 by Espressif Systems** (`>= 2.0.14` / `3.x`). *(No external MAVLink library needed — parser is built into the sketch.)*
+3. Open `firmware/drone_scanner/drone_scanner.ino` and set **Tools**:
    - **Board:** `XIAO_ESP32S3`
    - **USB CDC On Boot:** `Enabled`
-   - **PSRAM:** `OPI PSRAM` *(required for UXGA JPEG buffer)*
+   - **PSRAM:** `OPI PSRAM`
    - **Partition Scheme:** `Default 4MB with spiffs` (or `8M with spiffs`)
-   - **Port:** Select the XIAO COM port
-6. Click **Upload**. Open Serial Monitor @ `115200 baud` and confirm:
-   `[OK] VL53L1X ToF initialized`, `[OK] microSD mounted`, `[OK] OV2640 camera ready (UXGA)`.
+4. Click **Upload**. Serial Monitor @ `115200` confirms `[OK] microSD mounted` and `[OK] OV2640 camera ready (UXGA)`.
 
 ---
 
-## 5. Pre-Flight & Room Scan Procedure
+## 5. Hover-Assisted Room Scan & 3D Mesh Reconstruction
 
-1. Power on **RadioMaster Pocket** (throttle at 0, `AUX1` disarmed, `AUX2` off).
-2. Plug in 2S LiHV battery on a flat floor (keep still 2 s for gyro calibration).
-3. Flip `AUX1` to arm, hover 0.8–1.5 m off the floor, and flip `AUX2` high to start 2 Hz JPEG + ToF capture.
-4. Fly slowly around the room perimeter (~0.3–0.5 m/s) keeping walls 1.0–2.5 m ahead with 70%+ frame overlap.
-5. Land, flip `AUX2` off, disarm `AUX1`, and either:
-   - Pull the microSD card into your laptop, **or**
-   - Connect to Wi-Fi AP `IndoorScan-25` (pass `scan1234`) and browse `http://192.168.4.1`.
-6. Run the 3D wall reconstruction pipeline on your RTX 4060 laptop:
+1. Set `CH5` to **Loiter** (hover-hold) or **AltHold**, plug in 3S LiHV on a textured floor, wait 5 s for EKF3 Optical Flow + LiDAR init.
+2. Arm, take off to ~1.0–1.5 m (release sticks — drone holds X/Y/Z hover automatically!), flip `CH6` high to start 2 Hz UXGA JPEG + MAVLink pose logging.
+3. Steer smoothly around each room (~0.3–0.5 m/s), keeping walls 1.0–2.5 m ahead.
+4. Land, disarm, pull microSD (or join Wi-Fi AP `IndoorScan-25` / `scan1234` @ `http://192.168.4.1`), and run on your RTX 4060 laptop:
    ```bash
    pip install -r pipeline/requirements.txt
    python pipeline/reconstruct_walls.py --scan_dir ./scan_0001 --out_dir ./out_room

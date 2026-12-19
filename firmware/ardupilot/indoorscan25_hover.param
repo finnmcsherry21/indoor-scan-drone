@@ -1,0 +1,87 @@
+# ============================================================================
+# IndoorScan-25 (Rev 3) — Hover-Assisted ArduPilot Copter Parameters
+# Target Board : SpeedyBeeF405AIO (ArduPilot Copter 4.5.x+)
+# Sensors      : MicoAir MTF-01 (Optical Flow + 8m LiDAR) on UART4 (SERIAL4)
+# Companion    : Seeed XIAO ESP32S3 Sense (MAVLink v2) on UART5 (SERIAL5)
+# Receiver     : HappyModel EP2 TCXO ELRS (CRSF) on UART6 (SERIAL6)
+# Battery      : 3S 550mAh LiHV (11.4V nom)
+# ============================================================================
+
+# --- Airframe & Motors (Quad-X, DShot300) ---
+FRAME_CLASS,1
+FRAME_TYPE,1
+MOT_PWM_TYPE,5
+MOT_THST_HOVER,0.32
+MOT_HOVER_LEARN,2
+
+# --- UART Mapping (Verified against SpeedyBeeF405AIO/hwdef.dat) ---
+# SERIAL6 (UART6: T6/R6) -> HappyModel EP2 ELRS 2.4GHz (CRSF)
+SERIAL6_PROTOCOL,23
+RC_PROTOCOLS,512
+
+# SERIAL4 (UART4: T4/R4) -> MicoAir MTF-01 (Mav_APM protocol @ 115200)
+SERIAL4_PROTOCOL,1
+SERIAL4_BAUD,115
+SERIAL4_OPTIONS,1024
+
+# SERIAL5 (UART5: T5/R5) -> Seeed XIAO ESP32S3 Sense (MAVLink v2 @ 115200)
+SERIAL5_PROTOCOL,2
+SERIAL5_BAUD,115
+SR5_EXTRA1,10
+SR5_POSITION,10
+SR5_RC_CHAN,5
+SR5_EXT_STAT,2
+
+# --- MicoAir MTF-01 Optical Flow + 8m LiDAR (Official MicoAir ArduPilot Spec) ---
+FLOW_TYPE,5
+FLOW_FXSCALER,0
+FLOW_FYSCALER,0
+FLOW_ORIENT_YAW,0
+
+RNGFND1_TYPE,10
+RNGFND1_ORIENT,25
+RNGFND1_MIN_CM,2
+RNGFND1_MAX_CM,800
+RNGFND1_GNDCLR,3
+
+# --- GPS-Denied Indoor EKF3 Navigation (Optical Flow + Rangefinder) ---
+AHRS_EKF_TYPE,3
+EK2_ENABLE,0
+EK3_ENABLE,1
+GPS_TYPE,0
+EK3_SRC1_POSXY,0
+EK3_SRC1_VELXY,5
+EK3_SRC1_POSZ,2
+EK3_SRC1_VELZ,0
+EK3_SRC1_YAW,1
+EK3_ALT_SOURCE,1
+
+# --- Indoor-Safe Flight Limits & Modes ---
+# CH5 (FLTMODE_CH=5): Low=Stabilize(0), Mid=AltHold(2), High=Loiter(5)
+FLTMODE_CH,5
+FLTMODE1,0
+FLTMODE2,0
+FLTMODE3,2
+FLTMODE4,2
+FLTMODE5,5
+FLTMODE6,5
+ANGLE_MAX,2000
+LOIT_SPEED,150
+LOIT_ACC_MAX,100
+LOIT_BRK_ACCEL,100
+PILOT_SPEED_UP,100
+PILOT_SPEED_DN,80
+
+# --- 3S LiPo/LiHV Battery Failsafe ---
+BATT_MONITOR,4
+BATT_CAPACITY,550
+BATT_LOW_VOLT,10.5
+BATT_CRT_VOLT,9.9
+BATT_ARM_VOLT,11.0
+BATT_FS_LOW_ACT,2
+
+# --- Indoor Arming (No GPS lock required, keep IMU/RC/Rangefinder checks active) ---
+ARMING_CHECK,1
+COMPASS_USE,0
+COMPASS_USE2,0
+COMPASS_USE3,0
