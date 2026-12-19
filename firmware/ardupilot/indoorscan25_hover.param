@@ -1,7 +1,7 @@
 # ============================================================================
 # IndoorScan-25 (Rev 3) — Hover-Assisted ArduPilot Copter Parameters
 # Target Board : SpeedyBeeF405AIO (ArduPilot Copter 4.5.x+)
-# Sensors      : MicoAir MTF-01 (Optical Flow + 8m LiDAR) on UART4 (SERIAL4)
+# Sensors      : MicoAir MTF-01 (Optical Flow + 8m LiDAR) on UART3 (SERIAL3)
 # Companion    : Seeed XIAO ESP32S3 Sense (MAVLink v2) on UART5 (SERIAL5)
 # Receiver     : HappyModel EP2 TCXO ELRS (CRSF) on UART6 (SERIAL6)
 # Battery      : 3S 550mAh LiHV (11.4V nom)
@@ -9,7 +9,7 @@
 
 # --- Airframe & Motors (Quad-X, DShot300) ---
 FRAME_CLASS,1
-FRAME_TYPE,1
+FRAME_TYPE,12
 MOT_PWM_TYPE,5
 MOT_THST_HOVER,0.32
 MOT_HOVER_LEARN,2
@@ -20,9 +20,9 @@ SERIAL6_PROTOCOL,23
 RC_PROTOCOLS,512
 
 # SERIAL4 (UART4: T4/R4) -> MicoAir MTF-01 (Mav_APM protocol @ 115200)
-SERIAL4_PROTOCOL,1
-SERIAL4_BAUD,115
-SERIAL4_OPTIONS,1024
+SERIAL3_PROTOCOL,1
+SERIAL3_BAUD,115
+SERIAL3_OPTIONS,1024
 
 # SERIAL5 (UART5: T5/R5) -> Seeed XIAO ESP32S3 Sense (MAVLink v2 @ 115200)
 SERIAL5_PROTOCOL,2

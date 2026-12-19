@@ -10,11 +10,17 @@ An all-PLA, zero-support 2.5" ducted indoor scanning quadcopter powered by **Ard
 |---|---|
 | Class / Wheelbase | 2.5" Ducted Cinewhoop — **128 mm** diagonal wheelbase (162.5 × 162.5 × 67 mm) |
 | Flight Controller / ESC | **SpeedyBee F405 AIO 40A** (ArduPilot `SpeedyBeeF405AIO`, 25.5×25.5 mm, 3–6S, USB-C, 5V 2A BEC) |
-| Indoor Hover-Hold Sensor | **MicoAir MTF-01** (PMW3901 42° Optical Flow + 8 m ToF LiDAR, UART4 `SERIAL4`, connector forward) |
+| Indoor Hover-Hold Sensor | **MicoAir MTF-01** (PMW3901 42° Optical Flow + 8 m ToF LiDAR, UART3 `SERIAL3`, connector forward) |
 | RC Receiver | **HappyModel EP2 TCXO 2.4 GHz ELRS** (CRSF on UART6 `SERIAL6`) |
 | Companion & Camera | **Seeed XIAO ESP32S3 Sense** (OV2640 2 MP @ 10° down tilt + microSD + Wi-Fi AP, MAVLink v2 on UART5 `SERIAL5`) |
 | Propulsion & Power | 4× T-Motor M1103 8000KV (4-hole Ø9 mm) + Gemfan 2512 2.5" props + Tattu 3S 550mAh LiHV (XT30) |
 | Airframe & Weight | **100% PLA** (~56 g, Bambu P2S 0.4 mm, **0 supports**), **~158 g AUW** (~4.0:1 T/W on 3S) |
+
+---
+
+## Photo-Based Pad-to-Pad Wiring Guide
+
+![Rev 3 Photo-Based Wiring Guide](docs/electronics_wiring_photo.png)
 
 ---
 
@@ -60,6 +66,7 @@ indoor-scan-drone/
 │   ├── BOM.csv                             # Complete Have/Buy BOM with verified live URLs
 │   └── Parts/                              # All 20 individual metric STEP part files (P_*, E_*, H_*)
 ├── docs/
+│   ├── electronics_wiring_photo.png        # High-res photo-based pad-to-pad wiring guide (real boards)
 │   ├── ASSEMBLY.md                         # Concise P2S print, 225 °C insert, bolt & Arduino IDE guide
 │   ├── WIRING.md                           # Zero-conflict UART map, pinout & ArduPilot/MTF-01 setup
 │   ├── electronics_schematic.png / .svg    # High-res Rev 3 wiring schematic
@@ -83,7 +90,7 @@ indoor-scan-drone/
 
 1. **Print:** Open [`CAD/IndoorScanDrone_P2S_PLA_0.4.3mf`](CAD/IndoorScanDrone_P2S_PLA_0.4.3mf) in Bambu Studio (PLA, 0.20 mm, 4 walls, 25% gyroid, **supports OFF**).
 2. **Assemble & Wire:** Follow [`docs/ASSEMBLY.md`](docs/ASSEMBLY.md) and [`docs/WIRING.md`](docs/WIRING.md).
-3. **Flash:** Load ArduCopter `SpeedyBeeF405AIO` + [`firmware/ardupilot/indoorscan25_hover.param`](firmware/ardupilot/indoorscan25_hover.param) in Mission Planner, set MTF-01 to `Mav_APM` via `SERIAL_PASS2`, and upload `firmware/drone_scanner/drone_scanner.ino` via Arduino IDE.
+3. **Flash:** Load ArduCopter `SpeedyBeeF405AIO` + [`firmware/ardupilot/indoorscan25_hover.param`](firmware/ardupilot/indoorscan25_hover.param) in Mission Planner, set MTF-01 to `Mav_APM` via `SERIAL_PASS2 = 3`, and upload `firmware/drone_scanner/drone_scanner.ino` via Arduino IDE.
 4. **Reconstruct Walls & Meshes:**
    ```bash
    pip install -r pipeline/requirements.txt
