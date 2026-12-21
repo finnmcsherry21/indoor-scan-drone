@@ -3,5 +3,3 @@ tmp_render_stl/
 __pycache__/
 *.pyc
 .DS_Store
-out_room/
-colmap_work/

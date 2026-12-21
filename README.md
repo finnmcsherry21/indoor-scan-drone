@@ -1,98 +1,77 @@
-# IndoorScan-25 (Rev 3) — Hover-Assisted ArduPilot 3D-Scanning Drone
+# IndoorScan-25 (Rev 4) — Generative Organic Hover-Assisted Indoor 3D-Scanning Drone
 
-An all-PLA, zero-support 2.5" ducted indoor scanning quadcopter powered by **ArduPilot Copter** (**SpeedyBee F405 AIO 40A**) and a **MicoAir MTF-01** optical-flow + 8 m LiDAR module for rock-solid GPS-denied indoor hover/Loiter hold, paired with a **Seeed Studio XIAO ESP32S3 Sense** (Arduino IDE) camera companion streaming MAVLink v2 poses for metric 3D wall and room mesh reconstruction—and ready for future autonomous room-sweeping without rebuilding the airframe.
+A 2.5" ducted, all-PLA, **SIMP topology-optimized** indoor 3D-scanning quadcopter powered by **ArduPilot** (`SpeedyBee F405 AIO 40A`) + **MicoAir MTF-01** optical-flow/8m-LiDAR hover-hold and a **Seeed XIAO ESP32S3 Sense** camera/MAVLink logger.
 
-![IndoorScan-25 Rev 3 Isometric CAD](docs/assembly_iso.png)
+![IndoorScan-25 Rev 4 Hero Render](docs/assembly_iso.png)
 
-## Key Specifications (Verified Against Primary Official Docs)
+---
 
-| Parameter | Value |
+## What's New in Rev 4
+- **Real Python SIMP Topology Optimization (`scripts/run_topopt.py`):** 120×120 Q4 plane-stress DTU SIMP multi-load solver (4G motor thrust, 15 N drywall duct bump, yaw/pitch shear) in Bambu PLA Basic (`E = 2750 MPa`). Cut **-64.0% active-domain mass** (-31.6% overall frame area) while retaining **77.4% stiffness** (**1.13× specific stiffness gain**), directly driving the curved bionic side arches, rear parabolic arch, tapered X-truss arms, and organic lightening pockets.
+- **Sleek Organic Aesthetics + Zero-Support FDM Printability:** Sculpted DJI-Avata/Cinebot-inspired aerodynamic ducts, lofted 45°-compliant teardrop canopy with chevron cooling louvers, integrated 10°-downward camera nose fairing, and contoured belly landing skids — **all 4 parts print flat at `Z = 0` on ONE single 256 × 256 mm Bambu P2S plate with supports OFF** (~77.4 g PLA).
+- **Toolless Snap-Fit Architecture (-41% Bolts, -78% Inserts):** Cut hardware from **34 bolts / 18 heat-set inserts / 14 washers** down to **20 bolts / 4 inserts / 4 washers** (only the 4 motors and FC stay bolted; canopy, camera clip, armored MTF-01 bay, battery tray + strap, and EP2 RX are 100% toolless snap-fits).
+- **14/14 Solid Interference Checks:** `0.000 mm³` overlap across every printed part, snap-fit joint, and electronics envelope.
+- **Consolidated Legit US/Official Vendor BOM:** All "Buy" parts verified live from **Pyrodrone**, **RaceDayQuads**, **Amazon (Seeed Official)**, and **MicoAir Official Store** with shipping factored in.
+
+---
+
+## SIMP Topology Optimization & Exploded Assembly
+
+| SIMP Topology Optimization (DTU 88-Line Multi-Load) | Exploded Assembly (5 Snap-Fits + 20 Bolts / 4 Inserts) |
 |---|---|
-| Class / Wheelbase | 2.5" Ducted Cinewhoop — **128 mm** diagonal wheelbase (162.5 × 162.5 × 67 mm) |
-| Flight Controller / ESC | **SpeedyBee F405 AIO 40A** (ArduPilot `SpeedyBeeF405AIO`, 25.5×25.5 mm, 3–6S, USB-C, 5V 2A BEC) |
-| Indoor Hover-Hold Sensor | **MicoAir MTF-01** (PMW3901 42° Optical Flow + 8 m ToF LiDAR, UART3 `SERIAL3`, connector forward) |
-| RC Receiver | **HappyModel EP2 TCXO 2.4 GHz ELRS** (CRSF on UART6 `SERIAL6`) |
-| Companion & Camera | **Seeed XIAO ESP32S3 Sense** (OV2640 2 MP @ 10° down tilt + microSD + Wi-Fi AP, MAVLink v2 on UART5 `SERIAL5`) |
-| Propulsion & Power | 4× T-Motor M1103 8000KV (4-hole Ø9 mm) + Gemfan 2512 2.5" props + Tattu 3S 550mAh LiHV (XT30) |
-| Airframe & Weight | **100% PLA** (~56 g, Bambu P2S 0.4 mm, **0 supports**), **~158 g AUW** (~4.0:1 T/W on 3S) |
+| ![SIMP Topology Optimization](docs/topology_optimization.png) | ![Exploded Assembly](CAD/Assembly_Exploded.png) |
 
 ---
 
-## Photo-Based Pad-to-Pad Wiring Guide
+## Photo-Based Pad-to-Pad Wiring Schematic
 
-![Rev 3 Photo-Based Wiring Guide](docs/electronics_wiring_photo.png)
+![Photo-Based Pad-to-Pad Wiring](docs/electronics_wiring_photo.png)
 
----
-
-## Exploded Assembly & Hardware Callouts
-
-![Exploded Assembly](CAD/Assembly_Exploded.png)
-
-### Explicit Bolts, Washers & Heat-Set Inserts (100% Already in Finn's Inventory)
-
-| Type | Part | Qty | CAD Hole (Nominal) | Exact Location |
-|---|---|---:|---|---|
-| **Bolt** | `M2×4` SHCS (DIN912) | 16 | Ø2.00 mm | 4× T-Motor M1103 motors (4/motor, Ø9.0 mm pattern) |
-| **Bolt** | `M2×6` SHCS (DIN912) | 6 | Ø2.00 mm | MicoAir MTF-01 (4×) + `P_Camera_Mount` (2×) |
-| **Bolt** | `M2×8` SHCS (DIN912) | 8 | Ø2.00 mm | SpeedyBee F405 AIO FC (4×) + `P_Top_Canopy` pillars (4×) |
-| **Bolt** | `M3×8` SHCS (DIN912) | 4 | Ø3.00 mm | `P_Battery_Tray` / landing skids to frame belly (4×) |
-| **Washer** | `M2` Flat Washer | 10 | — | Under FC (4×), MTF-01 (4×), and Camera Mount (2×) heads |
-| **Washer** | `M3` Flat Washer | 4 | — | Under Battery Tray (4×) heads |
-| **Heat Insert** | `M2×4×3.2` Brass | 14 | **Ø3.20 × 5.0 mm** | FC (4×), Canopy pillars (4×), MTF-01 nose (4×), Cam deck (2×) |
-| **Heat Insert** | `M3×4×4.2` Brass | 4 | **Ø4.20 × 5.0 mm** | Battery Tray belly mounts on `P_Frame_Main` (4×) |
+Full UART map (`UART3` MTF-01, `UART5` XIAO ESP32S3 MAVLink v2, `UART6` HappyModel EP2 CRSF), ArduPilot `indoorscan25_hover.param` setup, and `SERIAL_PASS2` MTF-01 configuration are in [`docs/WIRING.md`](docs/WIRING.md).
 
 ---
 
-## Bill of Materials Summary
+## Consolidated BOM & Shipping Summary (Verified Live Dec 20, 2026)
 
-Full line-item BOM with verified live links: [`CAD/BOM.csv`](CAD/BOM.csv) (cross-checked against `finnmcsherry21/hardware-tracker`).
+Full line-item table in [`CAD/BOM.csv`](CAD/BOM.csv). Reputable US/official vendors only (no AliExpress/Banggood/Temu).
 
-| Category | Status | Est. Cost (USD) | Items |
-|---|---|---:|---|
-| **Drone Electronics, Propulsion, 2× 3S Batteries, microSD, Solder** | **Buy** | **$239.58** | SpeedyBee F405 AIO 40A ($55.99), MicoAir MTF-01 ($22.90), HappyModel EP2 ELRS ($21.99), 4× T-Motor M1103 8000KV ($71.96), Gemfan 2512 8-pk ($3.99), XIAO ESP32S3 Sense ($19.99), 2× Tattu 3S 550mAh LiHV ($26.78), 32 GB microSD ($7.99), Solder + Strap ($7.99) |
-| **Ground Support (skip if owned)** | **Buy (Optional)** | **$87.48** | RadioMaster Pocket ELRS M2 ($71.50) + ISDT PD60 2–4S USB-C Charger & XT30 Adapter ($15.98) |
-| **PLA Parts, All 34 Bolts, 14 Washers, 18 Heat Inserts, Wires, Tools** | **Have** | **$0.00** | 4× PLA parts on Bambu P2S, all M2/M3 SHCS + washers + INCLY inserts, Dupont leads, USB-C cable, Q-Ming iron + tips |
+| Vendor | Items | Subtotal | Est. Shipping | Notes |
+|---|---|---:|---:|---|
+| **Pyrodrone** | SpeedyBee F405 40A AIO ($71.99) + 2× Tattu 3S 550mAh LiHV XT30 ($26.78) | $98.77 | $6.99 | US flagship FPV store (CA) |
+| **RaceDayQuads** | 4× T-Motor M1103 8000KV ($71.96) + HappyModel EP2 TCXO ($21.99) + Gemfan 2512 8-pk ($4.49) + RDQ 180mm Kevlar Straps 3-pk ($6.99) | $105.43 | $5.99 | US flagship FPV store (FL); **free >$199** |
+| **Amazon (Seeed Official)** | Seeed XIAO ESP32S3 Sense ($29.99) + Patriot 32GB microSDHC ($10.99) + 63/37 0.8mm Solder ($8.99) | $49.97 | $0.00 | Free shipping >$35 / Prime |
+| **MicoAir Official Store** | MicoAir MTF-01 Optical Flow + 8m LiDAR ($22.90) | $22.90 | $6.00 | Official manufacturer store |
+| **Finn's Inventory (Owned)** | 4× PLA parts, 16× M2×4, 4× M2×8, 4× M2 washers, 4× M2×4×3.2 inserts, Dupont wires, Q-Ming iron + M2 tip | $0.00 | $0.00 | Verified vs `hardware-tracker` |
+| **Core Drone All-In Total** | **All core drone parts + shipping (pre-tax)** | **$277.07** | **$18.98** | **All-In: $296.05** |
+
+*Optional Ground Support (skip if already owned):* RadioMaster Pocket ELRS Mode 2 ($71.50) + ISDT PD60 60W USB-C Charger & XT60→XT30 adapter ($15.98) = **$87.48** (consolidating with RaceDayQuads brings RDQ to $192.91 — add one $7 spare pack to cross $199 and drop RDQ shipping to $0.00).
 
 ---
 
-## Repository Structure (SolidWorks-Compatible CAD Layout)
+## Repository Structure (SolidWorks-Ready Layout)
 
-```text
+```
 indoor-scan-drone/
 ├── CAD/
-│   ├── IndoorScanDrone_Assembly.step       # Full hierarchical STEP (Printed Parts, Electronics, Bolts-Nuts-Washers, Heat Inserts)
-│   ├── IndoorScanDrone_P2S_PLA_0.4.3mf     # Ready-to-print Bambu P2S PLA plate (0 supports, all 4 parts flat)
-│   ├── Assembly_Exploded.png               # Labeled exploded view with hardware callouts
-│   ├── BOM.csv                             # Complete Have/Buy BOM with verified live URLs
-│   └── Parts/                              # All 20 individual metric STEP part files (P_*, E_*, H_*)
+│   ├── IndoorScanDrone_Assembly.step      # Top-level assembly (Printed Parts, Electronics, Bolts-Nuts-Washers, Heat Inserts)
+│   ├── IndoorScanDrone_P2S_PLA_0.4.3mf    # Single-plate Bambu P2S PLA print plate (4 parts, 0 supports)
+│   ├── Assembly_Exploded.png              # Exploded snap-fit + hardware callout diagram
+│   ├── BOM.csv                            # Consolidated vendor BOM with shipping
+│   └── Parts/                             # 16 individual metric STEP files
 ├── docs/
-│   ├── electronics_wiring_photo.png        # High-res photo-based pad-to-pad wiring guide (real boards)
-│   ├── ASSEMBLY.md                         # Concise P2S print, 225 °C insert, bolt & Arduino IDE guide
-│   ├── WIRING.md                           # Zero-conflict UART map, pinout & ArduPilot/MTF-01 setup
-│   ├── electronics_schematic.png / .svg    # High-res Rev 3 wiring schematic
-│   ├── assembly_iso.png                    # Isometric CAD hero render
-│   └── assembly_steps.png                  # 4-step visual assembly guide
+│   ├── ASSEMBLY.md                        # Concise print & 6-step snap-fit assembly guide
+│   ├── WIRING.md                          # Pad-to-pad wiring, UART map & ArduPilot flashing
+│   ├── assembly_iso.png                   # 3/4 studio hero + SIMP bionic core render
+│   ├── assembly_steps.png                 # 6-step snap-fit flow + single-plate P2S layout
+│   ├── topology_optimization.png          # 4-panel SIMP optimization & stiffness/mass trade
+│   └── electronics_wiring_photo.png       # Real-board photo pad-to-pad schematic
 ├── firmware/
-│   ├── ardupilot/indoorscan25_hover.param  # Ready-to-load ArduPilot Copter GPS-denied Loiter/OpticalFlow params
-│   └── drone_scanner/drone_scanner.ino     # XIAO ESP32S3 Sense MAVLink v2 + UXGA JPEG + SD + Wi-Fi AP
+│   ├── ardupilot/indoorscan25_hover.param # Ready-to-load ArduPilot hover-hold params
+│   └── drone_scanner/drone_scanner.ino    # XIAO ESP32S3 Sense JPEG + MAVLink v2 logger
 ├── pipeline/
-│   ├── reconstruct_walls.py                # COLMAP SfM/MVS + MTF-01 metric scaling + Open3D RANSAC wall/mesh export
-│   └── requirements.txt
+│   └── reconstruct_walls.py               # Photogrammetry + metric LiDAR wall/mesh pipeline
 └── scripts/
-    ├── generate_cad.py                     # Parametric build123d CAD & 3MF generator
-    ├── render_cad.py                       # Depth-sorted 3D CAD renderer
-    └── generate_schematic.py               # Wiring schematic generator
+    ├── run_topopt.py                      # Reproducible 120x120 DTU SIMP topology optimizer
+    ├── generate_cad.py                    # Parametric Rev 4 build123d CAD + 3MF generator
+    └── render_cad.py                      # Studio STL renderer
 ```
-
----
-
-## Quickstart
-
-1. **Print:** Open [`CAD/IndoorScanDrone_P2S_PLA_0.4.3mf`](CAD/IndoorScanDrone_P2S_PLA_0.4.3mf) in Bambu Studio (PLA, 0.20 mm, 4 walls, 25% gyroid, **supports OFF**).
-2. **Assemble & Wire:** Follow [`docs/ASSEMBLY.md`](docs/ASSEMBLY.md) and [`docs/WIRING.md`](docs/WIRING.md).
-3. **Flash:** Load ArduCopter `SpeedyBeeF405AIO` + [`firmware/ardupilot/indoorscan25_hover.param`](firmware/ardupilot/indoorscan25_hover.param) in Mission Planner, set MTF-01 to `Mav_APM` via `SERIAL_PASS2 = 3`, and upload `firmware/drone_scanner/drone_scanner.ino` via Arduino IDE.
-4. **Reconstruct Walls & Meshes:**
-   ```bash
-   pip install -r pipeline/requirements.txt
-   python pipeline/reconstruct_walls.py --scan_dir ./scan_0001 --out_dir ./out_room
-   ```

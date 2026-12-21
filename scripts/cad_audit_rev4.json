@@ -1,0 +1,98 @@
+{
+  "max_interference_mm3": 0.0,
+  "single_plate_bbox_mm": [
+    15.4,
+    27.6,
+    237.2,
+    223.8
+  ],
+  "fits_256x256_p2s": true,
+  "total_estimated_pla_g": 77.4,
+  "hardware_counts": {
+    "bolts": 20,
+    "washers": 4,
+    "heat_inserts": 4
+  },
+  "parts": [
+    {
+      "name": "P_Frame_Main",
+      "watertight": true,
+      "volume_cm3": 72.07,
+      "mass_pla_g": 55.4,
+      "bounds_mm": [
+        [
+          15.4,
+          45.4,
+          0.0
+        ],
+        [
+          180.6,
+          210.6,
+          23.6
+        ]
+      ],
+      "steep_angled_overhang_mm2": 0.0,
+      "flat_bridge_mm2": 76.85
+    },
+    {
+      "name": "P_Top_Canopy",
+      "watertight": true,
+      "volume_cm3": 9.05,
+      "mass_pla_g": 7.0,
+      "bounds_mm": [
+        [
+          194.8,
+          62.0,
+          0.0
+        ],
+        [
+          237.2,
+          114.0,
+          20.4
+        ]
+      ],
+      "steep_angled_overhang_mm2": 332.84,
+      "flat_bridge_mm2": 636.97
+    },
+    {
+      "name": "P_Battery_Tray",
+      "watertight": true,
+      "volume_cm3": 19.42,
+      "mass_pla_g": 14.9,
+      "bounds_mm": [
+        [
+          203.14,
+          152.2,
+          0.0
+        ],
+        [
+          232.86,
+          223.8,
+          34.5
+        ]
+      ],
+      "steep_angled_overhang_mm2": 0.0,
+      "flat_bridge_mm2": 375.33
+    },
+    {
+      "name": "P_Camera_Clip",
+      "watertight": true,
+      "volume_cm3": 0.17,
+      "mass_pla_g": 0.1,
+      "bounds_mm": [
+        [
+          209.05,
+          27.6,
+          0.0
+        ],
+        [
+          222.95,
+          36.4,
+          3.2
+        ]
+      ],
+      "steep_angled_overhang_mm2": 0.0,
+      "flat_bridge_mm2": 0.0
+    }
+  ]
+}

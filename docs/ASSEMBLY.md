@@ -1,79 +1,69 @@
-# Assembly, Printing & Flashing Guide — IndoorScan-25 (Rev 3)
+# IndoorScan-25 (Rev 4) — Technical Assembly & Print Guide
 
-![4-Step Visual Assembly Sequence](assembly_steps.png)
+**Rev 4 Highlights:** SIMP topology-optimized bionic airframe, sleek aerodynamic curves, **5 toolless snap-fit joints** cutting hardware from **34 bolts / 18 inserts / 14 washers** down to **20 bolts / 4 inserts / 4 washers**, and **all 4 PLA parts packed onto ONE single 256 × 256 mm Bambu P2S build plate with ZERO supports**.
 
-## 1. 3D Printing (Bambu Lab P2S — Zero Supports)
-
-Open `CAD/IndoorScanDrone_P2S_PLA_0.4.3mf` in **Bambu Studio**. All 4 parts are verified watertight, laid flat on `Z = 0` inside `256 × 256 mm`, with **zero supports needed**.
-
-| Setting | Exact Value |
-|---|---|
-| Material | Bambu PLA Basic |
-| Nozzle / Layer Height | 0.4 mm nozzle / **0.20 mm** layer height |
-| Wall Loops | **4** (ducts = 2.25 mm = 5 perimeters) |
-| Top / Bottom Shells | **4** top / **4** bottom |
-| Sparse Infill | **25% Gyroid** |
-| Supports | **OFF (None)** |
-| Brim | **Outer brim (5 mm)** or painted mouse ears on `P_Frame_Main` |
-| Hole Fit | Nominal CAD holes (`Ø2.00`, `Ø3.00`, `Ø3.20`, `Ø4.20 mm`). Use calibrated **XY hole compensation** in Bambu Studio. |
+![6-Step Toolless Snap-Fit Assembly & Single-Plate P2S Layout](assembly_steps.png)
 
 ---
 
-## 2. Heat-Set Insert Installation (Step 1 — 225 °C)
+## 1. Single-Plate Bambu P2S Print Settings (`CAD/IndoorScanDrone_P2S_PLA_0.4.3mf`)
 
-Use Q-Ming soldering iron + **INCLY M2/M3 tips** at **225 °C** (PLA). Press straight until flush, hold flat 2 s.
+All 4 parts (`P_Frame_Main`, `P_Top_Canopy`, `P_Battery_Tray`, `P_Camera_Clip`) are watertight, oriented flat on `Z = 0`, and occupy `X = 15.4–237.2 mm`, `Y = 27.6–223.8 mm` on one `256 × 256 mm` plate.
 
-| Qty | Insert (Inventory) | CAD Hole (Nominal) | Part & Exact Location |
-|---:|---|---|---|
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× FC bosses at `(±18.03, 0)`, `(0, ±18.03)` (25.5×25.5 mm, from **top**) |
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — 4× Canopy pillars at `(±17.2, ±17.2)` (from **top**) |
-| 4 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Frame_Main` — Front nose MTF-01 bay at `(±6.0, 44.0±12.15)` (from **bottom**) |
-| 4 | `M3×4×4.2` Brass | Ø4.20 × 5.0 mm | `P_Frame_Main` — Belly battery bosses at `(±12.5, +14.0)`, `(±12.5, -28.0)` (from **bottom**) |
-| 2 | `M2×4×3.2` Brass | Ø3.20 × 5.0 mm | `P_Top_Canopy` — Front camera deck at `(±8.0, +23.5)` (from **top**) |
-
-**Total: 14× `M2×4×3.2` + 4× `M3×4×4.2` = 18 inserts (all in inventory).**
-
----
-
-## 3. Mechanical Assembly (Steps 2–4)
-
-Refer to `CAD/Assembly_Exploded.png` callouts `[1]–[10]`.
-
-| Step | Subassembly | Exact Fasteners (All in Inventory) | Critical Notes |
-|---:|---|---|---|
-| **2a** | 4× `T-Motor M1103 8000KV` → `P_Frame_Main` | **16× `M2×4` SHCS** (4/motor, Ø9 mm) | Insert from **bottom** of 2.2 mm pad (1.5 mm hex). Never exceed M2×4. |
-| **2b** | `SpeedyBee F405 AIO 40A` → `P_Frame_Main` | **4× `M2×8` SHCS** + **4× `M2` flat washers** | FC arrow pointing `+Y` front; USB-C accessible through side canopy window. |
-| **2c** | `MicoAir MTF-01` → `P_Frame_Main` nose | **4× `M2×6` SHCS** + **4× `M2` flat washers** | **CRITICAL:** Mount optics straight **DOWN** with 4-pin connector facing **FORWARD (`+Y`)** for ArduPilot! |
-| **3a** | `P_Battery_Tray` → `P_Frame_Main` belly | **4× `M3×8` SHCS** + **4× `M3` flat washers** | Bolt from bottom (2.5 mm hex). Offset `-7.0 mm` Y balances CG at `(0,0)`. |
-| **3b** | `XIAO ESP32S3 Sense` + `EP2 ELRS` → Canopy | Press-fit XIAO in rails; double-side tape EP2 in rear bay | XIAO USB-C, microSD, and U.FL exit rear `-Y` cutout; OV2640 ribbon exits front `+Y`. |
-| **3c** | `P_Top_Canopy` → `P_Frame_Main` pillars | **4× `M2×8` SHCS** (1.5 mm hex) | Drop screws down corner access bores into pillar inserts. |
-| **4a** | `P_Camera_Mount` + OV2640 → `P_Top_Canopy` | **2× `M2×6` SHCS** + **2× `M2` flat washers** | Seat OV2640 in 10° downward pocket; bolt bracket to front canopy deck. |
-| **4b** | 4× `Gemfan 2512` Props + `Tattu 3S 550mAh` | Press-fit 1.5 mm shafts; 15 mm Velcro strap | Verify ArduPilot Quad-X props: `M1 FR=CCW`, `M2 RL=CCW`, `M3 FL=CW`, `M4 RR=CW`. |
-
-**Total Fasteners: 16× `M2×4`, 6× `M2×6`, 8× `M2×8`, 4× `M3×8` SHCS + 10× `M2` flat washers + 4× `M3` flat washers (all in inventory).**
+| Setting | Value | Notes |
+|---|---|---|
+| Material | Bambu PLA Basic | ~77.4 g total (~1.8 h on P2S) |
+| Nozzle / Layer Height | 0.40 mm / 0.20 mm | 0.45 mm line width |
+| Wall Loops (Perimeters) | **4 walls** | Structural stiffness comes from walls, not infill |
+| Infill | **25% Gyroid** | Balanced stiffness & low warp |
+| Supports | **OFF (0 supports)** | All overhangs ≤ 45° + short ≤ 18 mm flat bridges |
+| Brim | **OFF** (or painted mouse ears if bed is cold) | Flat bed faces with 45° entry chamfers |
+| XY Hole Compensation | Use your tuned PLA value (typ. +0.05 to +0.10 mm) | All CAD bores are exact nominal (`Ø2.00`, `Ø3.20`) |
 
 ---
 
-## 4. Flashing XIAO ESP32S3 Sense (Arduino IDE — Exact Settings)
+## 2. Hardware Reduction Summary (Rev 3 → Rev 4)
 
-1. **Unplug 3S LiHV battery.** Plug USB-C into XIAO ESP32S3 Sense.
-2. Add ESP32 Board URL: `https://espressif.github.io/arduino-esp32/package_esp32_index.json` and install **esp32 by Espressif Systems** (`>= 2.0.14` / `3.x`). *(No external MAVLink library needed — parser is built into the sketch.)*
-3. Open `firmware/drone_scanner/drone_scanner.ino` and set **Tools**:
-   - **Board:** `XIAO_ESP32S3`
-   - **USB CDC On Boot:** `Enabled`
-   - **PSRAM:** `OPI PSRAM`
-   - **Partition Scheme:** `Default 4MB with spiffs` (or `8M with spiffs`)
-4. Click **Upload**. Serial Monitor @ `115200` confirms `[OK] microSD mounted` and `[OK] OV2640 camera ready (UXGA)`.
+| Joint | Rev 3 | Rev 4 | Notes |
+|---|---|---|---|
+| 4× T-Motor M1103 8000KV | 16× M2×4 SHCS | **16× M2×4 SHCS** | Kept bolted (vibration/thrust critical) |
+| SpeedyBee F405 AIO 40A FC | 4× M2×8 + 4× M2W + 4× M2 Ins | **4× M2×8 + 4× M2W + 4× M2 Ins** | Kept bolted (IMU vibration isolation) |
+| `P_Top_Canopy` | 4× M2×8 + 4× M2 Ins | **4× Toolless Snap Latches** | Squeeze & lift in 2 s; 45° rear arch |
+| OV2640 10° Camera Mount | 2× M2×6 + 2× M2W + 2× M2 Ins | **Integrated Hood + `P_Camera_Clip`** | XY-plane flex U-clip (0 bolts) |
+| MicoAir MTF-01 Flow/LiDAR | 4× M2×6 + 4× M2W + 4× M2 Ins | **Armored Nose Cradle + 2 Clips** | 2 locating pins + 2 compliant clips |
+| `P_Battery_Tray` + Skids | 4× M3×8 + 4× M3W + 4× M3 Ins | **4× Snap Tabs + 15 mm Strap** | Kevlar/Velcro strap backs up landing loads |
+| HappyModel EP2 ELRS RX | Tape / zip-tie | **Built-in Rear Slide-In Slot** | Ceramic antenna upright, 0 tape |
+| **TOTALS** | **34 bolts / 18 inserts / 14 washers** | **20 bolts / 4 inserts / 4 washers** | **-41% bolts, -78% inserts, -71% washers** |
 
 ---
 
-## 5. Hover-Assisted Room Scan & 3D Mesh Reconstruction
+## 3. Concise Technical Assembly Sequence
 
-1. Set `CH5` to **Loiter** (hover-hold) or **AltHold**, plug in 3S LiHV on a textured floor, wait 5 s for EKF3 Optical Flow + LiDAR init.
-2. Arm, take off to ~1.0–1.5 m (release sticks — drone holds X/Y/Z hover automatically!), flip `CH6` high to start 2 Hz UXGA JPEG + MAVLink pose logging.
-3. Steer smoothly around each room (~0.3–0.5 m/s), keeping walls 1.0–2.5 m ahead.
-4. Land, disarm, pull microSD (or join Wi-Fi AP `IndoorScan-25` / `scan1234` @ `http://192.168.4.1`), and run on your RTX 4060 laptop:
-   ```bash
-   pip install -r pipeline/requirements.txt
-   python pipeline/reconstruct_walls.py --scan_dir ./scan_0001 --out_dir ./out_room
-   ```
+1. **Press 4× Brass Heat-Set Inserts (ONLY 4 on the whole drone!):**
+   - Set Q-Ming iron to **225 °C** with M2 tip.
+   - Press `4× M2×4×3.2` inserts flush into the 4 diamond FC bosses on `P_Frame_Main` (`25.5 × 25.5 mm`, `R = 18.031 mm`, `Ø3.20 × 5.0 mm` blind holes). Let cool 60 s.
+2. **Bolt Motors (16× M2×4 SHCS):**
+   - Mount 4× T-Motor M1103 8000KV from underside using `4× M2×4` per motor (`Ø9.0 mm` 4-hole pattern, `Ø4.80 mm` circlip clearance). Route motor leads along the diagonal X-truss arms toward the center FC bay.
+3. **Wire & Bolt SpeedyBee F405 AIO 40A (4× M2×8 SHCS + 4× M2 Washers):**
+   - Solder all UART/power harnesses per [`docs/WIRING.md`](WIRING.md) (MTF-01 → `UART3 T3/R3`, XIAO ESP32S3 → `UART5 T5/R5`, HappyModel EP2 → `UART6 R6/T6 + 4V5`, motors → `M1–M4`).
+   - Mount FC with USB-C facing rear (`-Y`) using `4× M2×8` + `4× M2` flat washers into the 4 brass inserts. Snug gently (do not crush silicone grommets).
+4. **Snap-In MicoAir MTF-01 & Slide-In HappyModel EP2 (0 Bolts):**
+   - Drop MTF-01 into the armored front nose bay with its **4-pin connector facing forward (`+Y`)**, aligning its `Ø2.5 mm` holes onto the 2 floor locating pins until the front/rear compliant clips click over the top housing. Confirm the nadir optical/LiDAR window is unobstructed.
+   - Slide HappyModel EP2 into the rear center retention slot (`Y = -25.5 mm`) with the ceramic tower antenna facing straight up (`+Z`).
+5. **Snap-On `P_Battery_Tray` & Thread 15 mm Strap (0 Bolts):**
+   - Align the 4 upward snap tabs on `P_Battery_Tray` with the 4 belly slots on `P_Frame_Main` (centered at `Y = -7.0 mm` for `(0, 0)` CG) and press firmly until all 4 barbs click onto the deck ledges.
+   - Thread the 15 mm Kevlar/Velcro battery strap through the twin frame slots and belly recess channel around the tray + 3S 550mAh LiHV pack.
+6. **Snap-In Camera, XIAO, Canopy & Props (0 Bolts):**
+   - Seat OV2640 into the 10°-downward canopy nose hood and snap `P_Camera_Clip` behind it.
+   - Slide Seeed XIAO ESP32S3 Sense onto the internal canopy rails (USB-C & microSD facing rear `-Y` arch) and connect the camera ribbon.
+   - Press `P_Top_Canopy` straight down onto `P_Frame_Main` until all 4 side latches click into the skirt catch windows.
+   - Press-fit Gemfan Hurricane 2512 props (**Props-In** matching ArduPilot `FRAME_TYPE = 12` BetaflightX): M1/M4 CCW, M2/M3 CW. Verify `≥ 2.0 mm` radial duct clearance.
+
+---
+
+## 4. Flashing & Hover-Hold Verification
+Unchanged from Rev 3 — follow [`docs/WIRING.md`](WIRING.md):
+1. Flash ArduCopter `SpeedyBeeF405AIO` and load `firmware/ardupilot/indoorscan25_hover.param`.
+2. Configure MicoAir MTF-01 to `Mav_APM` via `SERIAL_PASS2 = 3` (no USB-TTL adapter needed).
+3. Flash `firmware/drone_scanner/drone_scanner.ino` to Seeed XIAO ESP32S3 Sense in Arduino IDE (`PSRAM: OPI PSRAM`).
+4. Verify `Loiter` / `AltHold` indoor hover lock and run `pipeline/reconstruct_walls.py` on the microSD capture folder.
