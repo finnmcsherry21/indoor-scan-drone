@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Studio-Lit Vector/Mesh Renderer for IndoorScan-25 Rev 4
-Renders directly from the verified Rev 4 STLs (tmp_render_stl & tmp_stl):
+Studio-Lit Vector/Mesh Renderer for IndoorScan-25 Rev 5
+Renders directly from the Rev 5 STLs (tmp_render_stl & tmp_stl):
   1. docs/assembly_iso.png       (3/4 studio hero view + bottom bionic view)
   2. CAD/Assembly_Exploded.png   (exploded technical view calling out snap-fits vs 20 bolts)
   3. docs/assembly_steps.png     (6-step snap-fit build flow + single-plate P2S 256x256 layout)
@@ -139,7 +139,7 @@ def render_hero_iso(meshes):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 7.6), dpi=180, facecolor="#0F141B",
                                    gridspec_kw={"width_ratios": [1.35, 1.0]})
     fig.suptitle(
-        "IndoorScan-25 Rev 4 — Generative Organic Hover-Assisted Drone (SIMP Bionic Airframe + Toolless Snap-Fits)",
+        "IndoorScan-25 Rev 5 — Generative Organic Hover-Assisted Drone (SIMP Bionic Airframe + Toolless Snap-Fits)",
         color="#F3F6FA", fontsize=13.5, fontweight="bold", y=0.96
     )
 
@@ -155,7 +155,7 @@ def render_hero_iso(meshes):
                   color="#DCE5F0", fontsize=10.5, fontweight="bold", pad=6)
 
     fig.text(0.5, 0.025,
-             "Bambu P2S Single-Plate PLA (~77.4 g, 0 Supports)  |  14/14 Solid Checks: 0.000 mm³  |  20 Bolts / 4 Inserts / 4 Washers (-41% Bolts, -78% Inserts vs Rev 3)",
+             "Bambu P2S Single-Plate PLA (~102 g, 0 Supports)  |  14/14 Solid Checks: 0.000 mm³  |  20 Bolts / 4 Inserts / 4 Washers (-41% Bolts, -78% Inserts vs Rev 3)",
              ha="center", color="#00E5FF", fontsize=9.8, fontweight="bold")
 
     plt.tight_layout(rect=[0, 0.05, 1, 0.93])
@@ -168,7 +168,7 @@ def render_hero_iso(meshes):
 def render_exploded(meshes):
     fig, ax = plt.subplots(figsize=(13.5, 10.5), dpi=180, facecolor="#0F141B")
     fig.suptitle(
-        "IndoorScan-25 Rev 4 — Exploded Assembly (5 Toolless Snap-Fit Joints + Only 20 Bolts / 4 Inserts)",
+        "IndoorScan-25 Rev 5 — Exploded Assembly (5 Toolless Snap-Fit Joints + Only 20 Bolts / 4 Inserts)",
         color="#F3F6FA", fontsize=13.5, fontweight="bold", y=0.965
     )
 
@@ -201,7 +201,7 @@ def render_exploded(meshes):
         (0.03, 0.42, "SNAP-FIT #4: HappyModel EP2 RX\nBuilt-in rear slide-in retention slot\n(0 bolts, ceramic antenna upright)", "#00E5FF"),
         (0.71, 0.39, "BOLTED #2: 4x T-Motor M1103 8000KV\n16x M2x4 SHCS (4-hole Ø9.0 mm)\nØ4.80 mm circlip clearance bore", "#FFB703"),
         (0.03, 0.14, "SNAP-FIT #5: P_Battery_Tray + Skids\n4x positive-locking snap tabs + 15 mm\nVelcro strap backup (0 M3 bolts/inserts!)", "#00E5FF"),
-        (0.71, 0.14, "HARDWARE SUMMARY (Rev 3 -> Rev 4)\nBolts:   34 -> 20 (-41%)\nInserts: 18 ->  4 (-78%)\nWashers: 14 ->  4 (-71%)", "#8AC926"),
+        (0.71, 0.14, "HARDWARE SUMMARY (Rev 3 -> Rev 5)\nBolts:   34 -> 20 (-41%)\nInserts: 18 ->  4 (-78%)\nWashers: 14 ->  4 (-71%)", "#8AC926"),
     ]
     for x, y, txt, col in callouts:
         ax.text(x, y, txt, transform=ax.transAxes, color="#F3F6FA", fontsize=8.4, family="monospace",
@@ -217,7 +217,7 @@ def render_exploded(meshes):
 def render_steps_and_plate(meshes):
     fig, axes = plt.subplots(2, 3, figsize=(15.0, 9.6), dpi=180, facecolor="#0F141B")
     fig.suptitle(
-        "IndoorScan-25 Rev 4 — 6-Step Toolless Snap-Fit Assembly & Single-Plate Bambu P2S Layout",
+        "IndoorScan-25 Rev 5 — 6-Step Toolless Snap-Fit Assembly & Single-Plate Bambu P2S Layout",
         color="#F3F6FA", fontsize=13.5, fontweight="bold", y=0.965
     )
 

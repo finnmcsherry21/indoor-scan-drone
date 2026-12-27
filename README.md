@@ -1,17 +1,26 @@
-# IndoorScan-25 (Rev 4) — Generative Organic Hover-Assisted Indoor 3D-Scanning Drone
+# IndoorScan-25 (Rev 5) — Generative Organic Hover-Assisted Indoor 3D-Scanning Drone
 
 A 2.5" ducted, all-PLA, **SIMP topology-optimized** indoor 3D-scanning quadcopter powered by **ArduPilot** (`SpeedyBee F405 AIO 40A`) + **MicoAir MTF-01** optical-flow/8m-LiDAR hover-hold and a **Seeed XIAO ESP32S3 Sense** camera/MAVLink logger.
 
-![IndoorScan-25 Rev 4 Hero Render](docs/assembly_iso.png)
+![IndoorScan-25 Rev 5 render](docs/assembly_iso.png)
 
 ---
 
-## What's New in Rev 4
-- **Real Python SIMP Topology Optimization (`scripts/run_topopt.py`):** 120×120 Q4 plane-stress DTU SIMP multi-load solver (4G motor thrust, 15 N drywall duct bump, yaw/pitch shear) in Bambu PLA Basic (`E = 2750 MPa`). Cut **-64.0% active-domain mass** (-31.6% overall frame area) while retaining **77.4% stiffness** (**1.13× specific stiffness gain**), directly driving the curved bionic side arches, rear parabolic arch, tapered X-truss arms, and organic lightening pockets.
-- **Sleek Organic Aesthetics + Zero-Support FDM Printability:** Sculpted DJI-Avata/Cinebot-inspired aerodynamic ducts, lofted 45°-compliant teardrop canopy with chevron cooling louvers, integrated 10°-downward camera nose fairing, and contoured belly landing skids — **all 4 parts print flat at `Z = 0` on ONE single 256 × 256 mm Bambu P2S plate with supports OFF** (~77.4 g PLA).
-- **Toolless Snap-Fit Architecture (-41% Bolts, -78% Inserts):** Cut hardware from **34 bolts / 18 heat-set inserts / 14 washers** down to **20 bolts / 4 inserts / 4 washers** (only the 4 motors and FC stay bolted; canopy, camera clip, armored MTF-01 bay, battery tray + strap, and EP2 RX are 100% toolless snap-fits).
-- **14/14 Solid Interference Checks:** `0.000 mm³` overlap across every printed part, snap-fit joint, and electronics envelope.
-- **Consolidated Legit US/Official Vendor BOM:** All "Buy" parts verified live from **Pyrodrone**, **RaceDayQuads**, **Amazon (Seeed Official)**, and **MicoAir Official Store** with shipping factored in.
+## What's New in Rev 5
+Full numbers: [docs/ENGINEERING_ANALYSIS.md](docs/ENGINEERING_ANALYSIS.md).
+- **17 g lighter.** New I-section duct walls, deeper spokes and an open battery tray. Take-off mass is about 204 g, down from 221 g.
+- **Stronger where it broke.** A 20 g corner drop peaked above PLA strength on Rev 4 (SF 0.93). Rev 5 is at SF 1.07, and belly drops went from SF 5.4 to 11.6.
+- **Less vibration.** Gyro noise at hover rpm falls about 3x in simulation.
+- **Hover-hold can work now.** The stock ArduPilot download for this board has optical flow removed. Use the build in [firmware/ardupilot](firmware/ardupilot).
+- **Scans get pose and range.** The old telemetry settings never sent range to the camera board.
+- **2-blade 65 mm props.** About 2.9 min of hover per pack. The 2512 3-blade gives about 2.1 min. The old 5 to 6 min figure was wrong.
+- **Failsafes land** instead of climbing (RTL).
+
+## Design
+- All-PLA, four printed parts on one 256 x 256 mm plate, no supports, about 102 g and about 3 h 45 min.
+- Snap-fit canopy, camera clip, flow sensor, battery tray and receiver. Only the motors and flight controller are bolted: 20 bolts, 4 inserts, 4 washers.
+- 14/14 CAD interference checks pass with 0.000 mm3 overlap.
+- Layout started from a SIMP topology study (scripts/run_topopt.py, run on Rev 4).
 
 ---
 
@@ -31,20 +40,20 @@ Full UART map (`UART3` MTF-01, `UART5` XIAO ESP32S3 MAVLink v2, `UART6` HappyMod
 
 ---
 
-## Consolidated BOM & Shipping Summary (Verified Live Dec 20, 2026)
+## Consolidated BOM & Shipping Summary (prices checked Dec 20, 2026; props Dec 27)
 
 Full line-item table in [`CAD/BOM.csv`](CAD/BOM.csv). Reputable US/official vendors only (no AliExpress/Banggood/Temu).
 
 | Vendor | Items | Subtotal | Est. Shipping | Notes |
 |---|---|---:|---:|---|
 | **Pyrodrone** | SpeedyBee F405 40A AIO ($71.99) + 2× Tattu 3S 550mAh LiHV XT30 ($26.78) | $98.77 | $6.99 | US flagship FPV store (CA) |
-| **RaceDayQuads** | 4× T-Motor M1103 8000KV ($71.96) + HappyModel EP2 TCXO ($21.99) + Gemfan 2512 8-pk ($4.49) + RDQ 180mm Kevlar Straps 3-pk ($6.99) | $105.43 | $5.99 | US flagship FPV store (FL); **free >$199** |
+| **RaceDayQuads** | 4× T-Motor M1103 8000KV ($71.96) + HappyModel EP2 TCXO ($21.99) + Gemfan 65mm 2-blade 8-pk ($2.99) + RDQ 180mm Kevlar Straps 3-pk ($6.99) | $103.93 | $5.99 | US flagship FPV store (FL); **free >$199** |
 | **Amazon (Seeed Official)** | Seeed XIAO ESP32S3 Sense ($29.99) + Patriot 32GB microSDHC ($10.99) + 63/37 0.8mm Solder ($8.99) | $49.97 | $0.00 | Free shipping >$35 / Prime |
 | **MicoAir Official Store** | MicoAir MTF-01 Optical Flow + 8m LiDAR ($22.90) | $22.90 | $6.00 | Official manufacturer store |
 | **Finn's Inventory (Owned)** | 4× PLA parts, 16× M2×4, 4× M2×8, 4× M2 washers, 4× M2×4×3.2 inserts, Dupont wires, Q-Ming iron + M2 tip | $0.00 | $0.00 | Verified vs `hardware-tracker` |
-| **Core Drone All-In Total** | **All core drone parts + shipping (pre-tax)** | **$277.07** | **$18.98** | **All-In: $296.05** |
+| **Core Drone All-In Total** | **All core drone parts + shipping (pre-tax)** | **$275.57** | **$18.98** | **All-In: $294.55** |
 
-*Optional Ground Support (skip if already owned):* RadioMaster Pocket ELRS Mode 2 ($71.50) + ISDT PD60 60W USB-C Charger & XT60→XT30 adapter ($15.98) = **$87.48** (consolidating with RaceDayQuads brings RDQ to $192.91 — add one $7 spare pack to cross $199 and drop RDQ shipping to $0.00).
+*Optional Ground Support (skip if already owned):* RadioMaster Pocket ELRS Mode 2 ($71.50) + ISDT PD60 60W USB-C Charger & XT60→XT30 adapter ($15.98) = **$87.48** (consolidating with RaceDayQuads brings RDQ to $191.41 — add about $8 to cross $199 and drop RDQ shipping to $0.00).
 
 ---
 
@@ -59,6 +68,7 @@ indoor-scan-drone/
 │   ├── BOM.csv                            # Consolidated vendor BOM with shipping
 │   └── Parts/                             # 16 individual metric STEP files
 ├── docs/
+│   ├── ENGINEERING_ANALYSIS.md            # Loads, vibration, power, heat, what changed and why
 │   ├── ASSEMBLY.md                        # Concise print & 6-step snap-fit assembly guide
 │   ├── WIRING.md                          # Pad-to-pad wiring, UART map & ArduPilot flashing
 │   ├── assembly_iso.png                   # 3/4 studio hero + SIMP bionic core render
@@ -66,12 +76,14 @@ indoor-scan-drone/
 │   ├── topology_optimization.png          # 4-panel SIMP optimization & stiffness/mass trade
 │   └── electronics_wiring_photo.png       # Real-board photo pad-to-pad schematic
 ├── firmware/
-│   ├── ardupilot/indoorscan25_hover.param # Ready-to-load ArduPilot hover-hold params
+│   ├── ardupilot/                         # ArduCopter build with optical flow, params, flash steps
+│   ├── test/                              # Host test for the MAVLink parser
 │   └── drone_scanner/drone_scanner.ino    # XIAO ESP32S3 Sense JPEG + MAVLink v2 logger
 ├── pipeline/
 │   └── reconstruct_walls.py               # Photogrammetry + metric LiDAR wall/mesh pipeline
+├── analysis/                              # FEA and performance scripts, results
 └── scripts/
     ├── run_topopt.py                      # Reproducible 120x120 DTU SIMP topology optimizer
-    ├── generate_cad.py                    # Parametric Rev 4 build123d CAD + 3MF generator
+    ├── generate_cad.py                    # Parametric Rev 5 build123d CAD + 3MF generator
     └── render_cad.py                      # Studio STL renderer
 ```

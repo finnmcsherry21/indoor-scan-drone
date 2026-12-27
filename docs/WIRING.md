@@ -1,4 +1,4 @@
-# Electronics & Wiring Specification — IndoorScan-25 (Rev 3: Hover-Assisted ArduPilot)
+# Electronics & Wiring Specification — IndoorScan-25 (Rev 5: hover-assisted ArduPilot)
 
 ![Rev 3 Photo-Based Pad-to-Pad Wiring Guide](electronics_wiring_photo.png)
 
@@ -40,8 +40,8 @@
 
 1. **Remove all propellers.** Connect USB-C directly to the **SpeedyBee F405 AIO**.
 2. Open **Mission Planner**:
-   - Flash **ArduCopter** target **`SpeedyBeeF405AIO`** (v4.5.x+).
-   - Connect @ `115200`, `Config → Full Parameter List → Load from file`, select `firmware/ardupilot/indoorscan25_hover.param`, click **Write Params**, and **Reboot**.
+   - Flash **ArduCopter** target **`SpeedyBeeF405AIO`** **from [firmware/ardupilot](../firmware/ardupilot/README.md)** (custom 4.6.3; the stock download has no optical flow).
+   - Connect @ `115200`, `Config → Full Parameter List → Load from file`, select `firmware/ardupilot/indoorscan25_hover.param`, click **Write Params**, **Reboot**, load and write once more, then **Reboot** (some names appear only after the first load).
 3. **Configure MicoAir MTF-01 to `Mav_APM` (no USB-TTL adapter needed!):**
    - In Mission Planner `Full Parameter List`, set `SERIAL_PASS2 = 3` (routes UART3 to USB) and `SERIAL_PASSTIMO = 30`, click **Write Params** (do **not** reboot), disconnect Mission Planner.
    - Open **MicoAssistant**, connect to SpeedyBee COM port @ `115200`, select **`Mav_APM`**, click **WRITE**, then power-cycle.

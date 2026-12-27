@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Parametric Metric (MMGS) Generative CAD Generator — IndoorScan-25 Rev 4
+Parametric Metric (MMGS) Generative CAD Generator — IndoorScan-25 Rev 5
 =======================================================================
 2.5" Ducted Hover-Assisted Indoor 3D-Scanning Quadcopter
 - SIMP Topology-Optimized Bionic Airframe (derived from scripts/run_topopt.py)
@@ -68,20 +68,28 @@ for old_name in [
         p.unlink()
 
 # ---------------------------------------------------------------------------
-# Master Parametric Dimensions (mm) — Rev 4 Verified Specs
+# Master Parametric Dimensions (mm) — Rev 5 Verified Specs
 # ---------------------------------------------------------------------------
 MOTOR_XY = 45.25           # Diagonal wheelbase = 127.99 mm (~128 mm)
 PROP_DIA = 63.50           # 2.5" Gemfan 2512
 TIP_CLEARANCE = 2.00       # Radial prop-tip clearance
 DUCT_ID = PROP_DIA + 2.0 * TIP_CLEARANCE  # 67.50 mm (R_in = 33.75 mm)
 DUCT_R_IN = DUCT_ID / 2.0  # 33.75 mm
-DUCT_R_OUT_BASE = 36.25    # 2.50 mm base wall
-DUCT_R_OUT_MID = 37.35     # Sculpted aero swell (<= 14 deg overhang!)
+DUCT_WALL = 1.35           # Rev 5: 3 x 0.45 mm perimeters, prints solid (was 2.50-3.60 mm = 57% of the frame mass)
+DUCT_R_OUT = DUCT_R_IN + DUCT_WALL        # 35.10 mm
+DUCT_FLANGE_W, DUCT_FLANGE_H = 5.00, 2.40 # base flange: carries wall bumps in ring bending
+DUCT_BEAD_W, DUCT_BEAD_H = 3.15, 2.40     # lip bead, 45 deg underside
 DUCT_H = 18.50             # Sleek shroud height
 
 DECK_THK = 3.60            # Central core thickness
 ARM_THK = 5.40             # Bionic X-truss & perimeter arches height
+ARM_TIP_H = 7.40           # Rev 5: arms step up outside the FC heatsink (0.60 mm under the FC board corner)
 MOTOR_PAD_THK = 2.20
+SPOKE_W = 2.70             # Rev 5: 6 x 0.45 mm lines
+SPOKE_H = 5.40             # Rev 5: tall spokes (was 3.4 x 2.2 mm flat bars; motor bounce mode sat on the hover 1/rev)
+SPOKE_ROOT_W = 7.00         # flared root, removes the re-entrant corner that peaked in the wall-bump case
+SPOKE_FLARE_R = 17.0
+SPOKE_RAMP_R = 9.40        # 45 deg ramp starts here, so the motor leads can leave between bell and spoke
 
 # Verified mounting coordinates
 FC_MOUNT_R = 25.5 / math.sqrt(2.0)  # 18.031 mm (exact 25.5x25.5 mm SpeedyBee F405 AIO)
@@ -114,7 +122,7 @@ MTF_DY = 12.15             # 24.3 mm length hole spacing
 # Nominal hardware diameters (NO FDM shrinkage baked in)
 M2_CLEAR_D = 2.00
 M2_INSERT_D = 3.20
-M2_INSERT_DEPTH = 5.00
+M2_INSERT_DEPTH = 6.00     # Rev 5: M2x8 + washer + 2.0 mm PCB reaches 5.70 mm deep; 5.00 mm bottomed the screw 0.70 mm early
 
 MOTOR_COORDS = [
     ( MOTOR_XY,  MOTOR_XY),
@@ -125,14 +133,17 @@ MOTOR_COORDS = [
 
 
 def make_aero_duct() -> Part:
-    """Sculpted aerodynamic duct shroud (flat Z=0, max outer slope 14 deg, 45 deg intake chamfer)."""
+    """Prop guard ring (flat Z=0): 1.35 mm wall with a base flange and a lip bead, so it bends like an I-beam (Rev 5)."""
     pts = [
         (DUCT_R_IN,        0.0),
-        (DUCT_R_OUT_BASE,  0.0),
-        (DUCT_R_OUT_MID,   5.5),
-        (DUCT_R_OUT_MID,  11.5),
-        (36.60,           16.0),
-        (35.60,           DUCT_H),
+        (DUCT_R_IN + DUCT_FLANGE_W, 0.0),
+        (DUCT_R_IN + DUCT_FLANGE_W, DUCT_FLANGE_H - 0.8),
+        (DUCT_R_IN + DUCT_FLANGE_W - 0.8, DUCT_FLANGE_H),
+        (DUCT_R_OUT,      DUCT_FLANGE_H),
+        (DUCT_R_OUT,      DUCT_H - DUCT_BEAD_H - (DUCT_BEAD_W - DUCT_WALL)),
+        (DUCT_R_IN + DUCT_BEAD_W, DUCT_H - DUCT_BEAD_H),
+        (DUCT_R_IN + DUCT_BEAD_W, DUCT_H - 0.6),
+        (DUCT_R_IN + DUCT_BEAD_W - 0.6, DUCT_H),
         (34.70,           DUCT_H),
         (DUCT_R_IN,       DUCT_H - 1.0),
         (DUCT_R_IN,        0.0),
@@ -167,11 +178,27 @@ def build_frame_main() -> Part:
                 make_face()
             extrude(amount=ARM_THK)
         frame = frame + (Rotation(0, 0, ang) * bp_arm.part)
+        # Rev 5: taller outer arm, 45 deg ramp, where a corner drop bends the arm hardest
+        tip_pts = [(19.0, -4.6), (24.0, -4.6), (28.3, -8.0), (32.5, -14.0), (35.5, -14.0),
+                   (35.5, 14.0), (32.5, 14.0), (28.3, 8.0), (24.0, 4.6), (19.0, 4.6)]    # flared into the duct wall: no re-entrant corner
+        with BuildPart() as bp_tip:
+            with BuildSketch(Plane.XY):
+                with BuildLine():
+                    Polyline(*tip_pts, close=True)
+                make_face()
+            extrude(amount=ARM_TIP_H)
+        with BuildPart() as bp_env:
+            with BuildSketch(Plane.XZ):
+                with BuildLine():
+                    Polyline((19.0, 0.0), (19.0, ARM_THK), (19.0 + ARM_TIP_H - ARM_THK, ARM_TIP_H), (35.5, ARM_TIP_H), (35.5, 0.0), close=True)
+                make_face()
+            extrude(amount=15.0, both=True)
+        frame = frame + (Rotation(0, 0, ang) * (bp_tip.part & bp_env.part))
 
     # 3. SIMP-derived inward-curving bionic side arches (Left & Right)
     for sx in (-1.0, 1.0):
         arch_outer = [
-            (sx * 68.0, -17.0), (sx * 63.0, -8.0), (sx * 61.5, 0.0), (sx * 63.0, 8.0), (sx * 68.0, 17.0),
+            (sx * 69.5, -19.5), (sx * 63.0, -8.0), (sx * 61.5, 0.0), (sx * 63.0, 8.0), (sx * 69.5, 19.5),
             (sx * 60.0,  19.0), (sx * 55.8,  8.0), (sx * 54.5, 0.0), (sx * 55.8, -8.0), (sx * 60.0, -19.0),
         ]
         with BuildPart() as bp_side:
@@ -198,6 +225,14 @@ def build_frame_main() -> Part:
     # 5. Swept front nose fairing & armored MicoAir MTF-01 toolless snap-in cradle
     nose_body = Location((0.0, 44.2, 0.0)) * extrude(RectangleRounded(22.8, 36.0, radius=4.5), amount=6.2)
     frame = frame + nose_body
+    # Rev 5: front tie arch, closes the ring between the front ducts (corner drop peaked at the nose / duct corner)
+    with BuildPart() as bp_front:
+        with BuildSketch(Plane.XY):
+            with BuildLine():
+                Polyline((-20.0, 58.0), (-14.5, 61.5), (-10.0, 64.0), (10.0, 64.0), (14.5, 61.5), (20.0, 58.0), (17.0, 48.0), (-17.0, 48.0), close=True)
+            make_face()
+        extrude(amount=ARM_THK)
+    frame = frame + bp_front.part
     for sx in (-1.0, 1.0):
         gusset = Location((sx * 10.5, 25.0, 0.0)) * Rotation(0, 0, sx * -14.0) * Box(5.0, 14.0, ARM_THK, align=(Align.CENTER, Align.CENTER, Align.MIN))
         frame = frame + gusset
@@ -212,7 +247,7 @@ def build_frame_main() -> Part:
                 Location((mx, my, 0.0))
                 * Rotation(0, 0, ang)
                 * Location((DUCT_R_IN / 2.0, 0.0, 0.0))
-                * Box(DUCT_R_IN + 1.0, 3.4, MOTOR_PAD_THK, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                * Box(DUCT_R_IN + 1.0, SPOKE_W, MOTOR_PAD_THK, align=(Align.CENTER, Align.CENTER, Align.MIN))
             )
             frame = frame + spoke
 
@@ -285,6 +320,28 @@ def build_frame_main() -> Part:
             hx = mx + 4.50 * math.cos(a)
             hy = my + 4.50 * math.sin(a)
             frame = frame - Location((hx, hy, -0.5)) * Cylinder(M2_CLEAR_D / 2.0, MOTOR_PAD_THK + 2.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+    # Rev 5: raise the 16 spokes to SPOKE_H outside the motor bell (added after the bore re-cut)
+    rise = SPOKE_H - MOTOR_PAD_THK + 0.2
+    for mx, my in MOTOR_COORDS:
+        for k in range(4):
+            with BuildPart() as bp_sp:
+                with BuildSketch(Plane.XZ):
+                    with BuildLine():
+                        Polyline((SPOKE_RAMP_R, SPOKE_H - rise), (DUCT_R_IN + 0.6, SPOKE_H - rise), (DUCT_R_IN + 0.6, SPOKE_H),
+                                 (SPOKE_RAMP_R + rise, SPOKE_H), close=True)
+                    make_face()
+                extrude(amount=SPOKE_ROOT_W, both=True)
+            with BuildPart() as bp_fl:
+                with BuildSketch(Plane.XY):
+                    with BuildLine():
+                        h0, h1 = SPOKE_ROOT_W / 2.0, SPOKE_W / 2.0
+                        Polyline((7.6, -h0), (SPOKE_FLARE_R, -h1), (DUCT_R_IN + 0.6, -h1), (DUCT_R_IN + 0.6, h1), (SPOKE_FLARE_R, h1), (7.6, h0), close=True)
+                    make_face()
+                extrude(amount=SPOKE_H)
+            foot = bp_fl.part & Location((0.0, 0.0, 0.0)) * Box(80.0, 20.0, MOTOR_PAD_THK, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            spoke = foot + (bp_fl.part & bp_sp.part)
+            frame = frame + Location((mx, my, 0.0)) * Rotation(0, 0, 45.0 + k * 90.0) * spoke
 
     # Clear EP2 RX slide-in cavity cleanly through any deck/arm overlap (Z=3.6..10.5)
     frame = frame - Location((0.0, -25.5, DECK_THK)) * Box(10.6, 10.6, 7.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -489,6 +546,19 @@ def build_battery_tray() -> Part:
                 extrude(amount=4.0, both=True)
             tray = tray - Location((sx * 11.5, wy, 0.0)) * bp_hw.part
 
+    # Rev 5: centre side windows + two floor windows (tray was 21.9 g sliced, 10 % of take-off mass)
+    for sx in (-1.0, 1.0):
+        ctr = [(-5.0, -15.0), (0.0, -20.0), (5.0, -15.0), (5.0, -9.5), (0.0, -4.5), (-5.0, -9.5)]
+        with BuildPart() as bp_cw:
+            with BuildSketch(Plane.YZ):
+                with BuildLine():
+                    Polyline(*ctr, close=True)
+                make_face()
+            extrude(amount=4.0, both=True)
+        tray = tray - Location((sx * 11.5, BATT_CENTER_Y, 0.0)) * bp_cw.part
+    for wy in (BATT_CENTER_Y - 19.5, BATT_CENTER_Y + 19.5):
+        tray = tray - Location((0.0, wy, BATT_TRAY_ZMIN - 0.5)) * extrude(RectangleRounded(12.0, 15.0, radius=3.0), amount=4.0)
+
     # Bottom 15 mm Velcro strap recess channel (45° chamfered entry -> 0 supports!)
     tray = tray - Location((0.0, BATT_CENTER_Y, BATT_TRAY_ZMIN - 0.1)) * Box(26.0, 16.5, 0.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
@@ -614,7 +684,7 @@ def export_single_plate_3mf(plate_items: list[tuple[str, Path, tuple[float, floa
     ET.register_namespace("", ns)
     model = ET.Element(f"{{{ns}}}model", unit="millimeter", attrib={"xml:lang": "en-US"})
     md = ET.SubElement(model, f"{{{ns}}}metadata", name="Title")
-    md.text = "IndoorScan-25 Rev 4 — Single-Plate Bambu P2S PLA (0.4mm, 0 Supports)"
+    md.text = "IndoorScan-25 Rev 5 — Single-Plate Bambu P2S PLA (0.4mm, 0 Supports)"
     resources = ET.SubElement(model, f"{{{ns}}}resources")
     build = ET.SubElement(model, f"{{{ns}}}build")
 
@@ -678,7 +748,7 @@ def export_single_plate_3mf(plate_items: list[tuple[str, Path, tuple[float, floa
 
 
 def main():
-    print("Building IndoorScan-25 Rev 4 Generative Organic Parts...")
+    print("Building IndoorScan-25 Rev 5 Generative Organic Parts...")
     p_frame = build_frame_main()
     p_canopy = build_top_canopy()
     p_cam_clip = build_camera_clip()
@@ -758,7 +828,7 @@ def main():
     p_cam_clip.color = Color(0.95, 0.55, 0.12)
     p_tray.color = Color(0.22, 0.25, 0.30)
 
-    asm = Compound(label="IndoorScanDrone_Rev4_Assembly", children=[
+    asm = Compound(label="IndoorScanDrone_Rev5_Assembly", children=[
         Compound(label="Printed Parts", children=[p_frame, p_canopy, p_cam_clip, p_tray]),
         Compound(label="Electronics", children=[fc_pos, mtf_pos, xiao_pos, cam_pos, ep2_pos, lipo_pos, *motors_pos, *props_pos]),
         Compound(label="Bolts-Nuts-Washers", children=[*bolts_pos, *washers_pos]),
@@ -826,7 +896,7 @@ def main():
         "hardware_counts": {"bolts": len(bolts_pos), "washers": len(washers_pos), "heat_inserts": len(inserts_pos)},
         "parts": plate_stats,
     }
-    (REPO_ROOT / "scripts" / "cad_audit_rev4.json").write_text(json.dumps(summary, indent=2))
+    (REPO_ROOT / "scripts" / "cad_audit_rev5.json").write_text(json.dumps(summary, indent=2))
     print("\n=== SINGLE-PLATE 3MF & PRINTABILITY AUDIT ===")
     print(json.dumps(summary, indent=2))
 

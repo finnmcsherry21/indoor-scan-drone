@@ -1,0 +1,7 @@
+# IndoorScan-25: the stock SpeedyBeeF405AIO target includes minimize_fpv_osd.inc, which sets
+# AP_OPTICALFLOW_ENABLED 0. Without this override FLOW_TYPE does not exist and Loiter cannot hold position on the MTF-01.
+undef AP_OPTICALFLOW_ENABLED
+define AP_OPTICALFLOW_ENABLED 1
+# MTF-01 range arrives as MAVLink DISTANCE_SENSOR (RNGFND1_TYPE = 10). Disabled by default on this target from 4.7 on.
+undef AP_RANGEFINDER_MAVLINK_ENABLED
+define AP_RANGEFINDER_MAVLINK_ENABLED 1

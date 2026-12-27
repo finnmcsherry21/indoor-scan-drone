@@ -3,3 +3,4 @@ tmp_render_stl/
 __pycache__/
 *.pyc
 .DS_Store
+analysis/*.npz
