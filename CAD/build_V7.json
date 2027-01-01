@@ -1,0 +1,37 @@
+{
+  "version": "V7",
+  "motor_xy_mm": 54.0,
+  "wheelbase_mm": 152.74,
+  "prop_dia_mm": 76.2,
+  "duct_id_mm": 81.2,
+  "duct_r_in_mm": 40.6,
+  "duct_r_out_mm": 41.95,
+  "duct_h_mm": 23.0,
+  "tip_clearance_mm": 2.5,
+  "total_span_mm": 199.2,
+  "volumes_cm3": {
+    "P_Frame_Main_V7": 82.977,
+    "P_Top_Canopy_V7": 9.102,
+    "P_Battery_Tray_V7": 17.214,
+    "P_Camera_Clip_V7": 0.175,
+    "P_Calibration_Coupon_V7": 3.067
+  },
+  "pla_mass_g": {
+    "P_Frame_Main_V7": 78.25,
+    "P_Top_Canopy_V7": 8.58,
+    "P_Battery_Tray_V7": 16.23,
+    "P_Camera_Clip_V7": 0.16
+  },
+  "total_pla_g": 103.22,
+  "interferences_mm3": {
+    "Frame vs Canopy": 0,
+    "Frame vs Battery Tray": 0,
+    "Frame vs FC": 0,
+    "Frame vs MTF-01": 0,
+    "Frame vs EP2": 0,
+    "Canopy vs XIAO": 0,
+    "Tray vs Battery": 0,
+    "Frame vs Motors": 0,
+    "Frame vs Props": 0
+  }
+}

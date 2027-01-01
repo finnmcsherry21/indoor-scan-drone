@@ -1,0 +1,212 @@
+{
+  "version": "V7",
+  "auw_g": 257.9,
+  "mass_breakdown_g": {
+    "P_Frame_Main_V7": 78.27,
+    "P_Top_Canopy_V7": 8.58,
+    "P_Battery_Tray_V7": 16.23,
+    "P_Camera_Clip_V7": 0.16,
+    "Motors_4x_F1404": 37.36,
+    "Props_4x_3018": 3.0,
+    "Battery_Tattu_3S_850": 76.0,
+    "FC_SpeedyBee_F405_AIO": 13.6,
+    "Sensor_MTF01": 4.5,
+    "Companion_XIAO_ESP32S3": 6.8,
+    "RX_HappyModel_EP2": 0.9,
+    "Wiring_Harness": 6.0,
+    "Battery_Strap": 2.3,
+    "Fasteners_Inserts_NylonSpacers": 4.2
+  },
+  "propulsion": {
+    "motor": "T-Motor F1404 3800KV",
+    "prop": "Gemfan Hurricane 3018-2 (3.0 in bi-blade)",
+    "battery": "Tattu R-Line V5 3S 850mAh 150C (XT30)",
+    "hover_thrust_per_motor_g": 68.3,
+    "hover_power_per_motor_W": 13.9,
+    "hover_power_total_W": 59.9,
+    "hover_current_A": 5.4,
+    "hover_time_80pct_min": 7.56,
+    "thrust_to_weight": 3.96,
+    "disk_loading_N_m2": 138.7,
+    "induced_vel_m_s": 7.6,
+    "hover_rpm": 16536.0,
+    "hover_1rev_Hz": 275.6,
+    "hover_bpf_Hz": 551.2
+  },
+  "thermal": {
+    "ambient_C": 25.0,
+    "motor_heat_hover_W": 3.06,
+    "motor_case_hover_C": 46.4,
+    "R_isolation_K_W": 52.2,
+    "R_pla_conv_K_W": 28.0,
+    "temp_transfer_ratio": 0.349,
+    "pla_pad_hover_C": 32.5,
+    "pla_pad_worst_70C_motor_C": 40.7,
+    "pla_limit_C": 50.0,
+    "pla_margin_hover_K": 17.5,
+    "pla_margin_worst_K": 9.3
+  },
+  "fea_coarse": {
+    "pitch_mm": 4.0,
+    "elements": 5087,
+    "nodes": 9722,
+    "aspect_ratio": 1.0,
+    "solve_s": 91.78,
+    "modes_Hz": [
+      299.2,
+      353.6,
+      545.6
+    ],
+    "maneuver_6g": {
+      "vm_p998_MPa": 0.13,
+      "vm_max_MPa": 0.15,
+      "sz_p998_MPa": 0.04,
+      "sz_max_MPa": 0.07,
+      "max_disp_mm": 0.023,
+      "residual_N": 0.0
+    },
+    "wall_bump_20g": {
+      "vm_p998_MPa": 0.78,
+      "vm_max_MPa": 0.97,
+      "sz_p998_MPa": 0.15,
+      "sz_max_MPa": 0.27,
+      "max_disp_mm": 0.119,
+      "residual_N": 0.0,
+      "duct_defl_mm": 0.07
+    },
+    "corner_drop_20g": {
+      "vm_p998_MPa": 0.94,
+      "vm_max_MPa": 1.19,
+      "sz_p998_MPa": 0.34,
+      "sz_max_MPa": 0.61,
+      "max_disp_mm": 0.451,
+      "residual_N": 0.0
+    },
+    "belly_20g": {
+      "vm_p998_MPa": 0.3,
+      "vm_max_MPa": 0.34,
+      "sz_p998_MPa": 0.09,
+      "sz_max_MPa": 0.17,
+      "max_disp_mm": 0.065,
+      "residual_N": 0.0
+    }
+  },
+  "fea_fine": {
+    "pitch_mm": 3.0,
+    "elements": 9612,
+    "nodes": 17484,
+    "aspect_ratio": 1.0,
+    "solve_s": 91.67,
+    "modes_Hz": [
+      226.9,
+      251.2,
+      378.1
+    ],
+    "maneuver_6g": {
+      "vm_p998_MPa": 0.17,
+      "vm_max_MPa": 0.26,
+      "sz_p998_MPa": 0.06,
+      "sz_max_MPa": 0.11,
+      "max_disp_mm": 0.043,
+      "residual_N": 0.0
+    },
+    "wall_bump_20g": {
+      "vm_p998_MPa": 1.14,
+      "vm_max_MPa": 1.64,
+      "sz_p998_MPa": 0.27,
+      "sz_max_MPa": 0.49,
+      "max_disp_mm": 0.247,
+      "residual_N": 0.0,
+      "duct_defl_mm": 0.135
+    },
+    "corner_drop_20g": {
+      "vm_p998_MPa": 1.6,
+      "vm_max_MPa": 2.12,
+      "sz_p998_MPa": 0.55,
+      "sz_max_MPa": 1.08,
+      "max_disp_mm": 0.858,
+      "residual_N": 0.0
+    },
+    "belly_20g": {
+      "vm_p998_MPa": 0.46,
+      "vm_max_MPa": 0.59,
+      "sz_p998_MPa": 0.16,
+      "sz_max_MPa": 0.28,
+      "max_disp_mm": 0.118,
+      "residual_N": 0.0
+    }
+  },
+  "mesh_convergence_f1_pct": 31.86,
+  "modal_ratio_1rev_to_f1": 1.21,
+  "mechanics": {
+    "sf_buckling_duct_20g": 6.1,
+    "sf_buckling_canopy_pillar_20g": 67.5,
+    "spoke_cyclic_stress_10x_imb_MPa": 0.216,
+    "sf_fatigue_spoke": 50.9,
+    "snap_latch_strain_pct": 0.43,
+    "sf_snap_latch": 5.76,
+    "motor_bolt_preload_N": 150.0,
+    "nylon_pla_contact_pressure_MPa": 9.47,
+    "sf_contact_creep_pla": 6.33,
+    "sf_thread_pullout_Al": 4.94,
+    "sf_fc_inserts_20g": 179.9,
+    "motor_bearing_L10_hours": 5358162.0,
+    "wall_impact_v_limit_m_s": 5.04
+  },
+  "tolerance_stackups_mm": {
+    "motor_thread_engagement": {
+      "nom": 2.0,
+      "wc_min": 1.5,
+      "wc_max": 2.5,
+      "rss_3sig": 0.26
+    },
+    "prop_radial_tip_clearance": {
+      "nom": 2.5,
+      "wc_min": 1.95,
+      "rss_3sig": 0.3
+    },
+    "fc_screw_blind_clearance": {
+      "nom": 1.3,
+      "wc_min": 0.85,
+      "rss_3sig": 0.24
+    },
+    "battery_pocket_width_clearance": {
+      "nom": 1.0,
+      "wc_min": 0.4,
+      "rss_3sig": 0.45
+    }
+  },
+  "electrical": {
+    "hover_current_A": 5.4,
+    "max_capped_current_A": 35.0,
+    "battery_cont_A": 127.5,
+    "esc_per_motor_limit_A": 40.0,
+    "bec_peak_A": 0.75,
+    "bec_limit_A": 2.0,
+    "motor_lead_drop_V": 0.022
+  },
+  "exact_mechanics": {
+    "duct_I_ring_mm4": 66.05,
+    "maneuver_6g_vm_MPa": 3.76,
+    "maneuver_6g_sz_MPa": 1.13,
+    "maneuver_6g_sf_xy": 9.3,
+    "maneuver_6g_sf_z": 27.45,
+    "wall_bump_20g_vm_MPa": 16.02,
+    "wall_bump_20g_sz_MPa": 5.61,
+    "wall_bump_20g_sf_xy": 2.18,
+    "wall_bump_20g_sf_z": 5.53,
+    "wall_bump_20g_defl_mm": 0.51,
+    "tip_clearance_wc_mm": 1.95,
+    "tip_clearance_margin_20g": 3.79,
+    "corner_drop_20g_vm_MPa": 15.81,
+    "corner_drop_20g_sz_MPa": 6.01,
+    "corner_drop_20g_sf_xy": 2.21,
+    "corner_drop_20g_sf_z": 5.16,
+    "belly_20g_vm_MPa": 3.79,
+    "belly_20g_sf_xy": 9.24,
+    "f1_calibrated_Hz": 123.0,
+    "modal_ratio_1rev_to_f1": 2.24,
+    "wall_impact_v_rigid_m_s": 0.69,
+    "wall_impact_v_foam_m_s": 1.05
+  }
+}

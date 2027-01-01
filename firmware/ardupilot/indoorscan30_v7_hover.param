@@ -1,0 +1,118 @@
+# ============================================================================
+# IndoorScan-30 (V7): hover-assisted ArduPilot Copter parameters (3.0" F1404 3800KV, 3S 850mAh)
+# Firmware  : ArduCopter 4.6.3 built with extra_hwdef.dat (optical flow compiled in).
+# SERIAL3   : MicoAir MTF-01 optical flow + 8 m LiDAR (T3/R3)
+# SERIAL5   : XIAO ESP32S3 Sense (T5/R5)
+# SERIAL6   : HappyModel EP2 receiver, CRSF (T6/R6)
+# Load twice with a reboot between: some names appear only after their feature is enabled.
+# ============================================================================
+
+# --- Airframe and motors: Betaflight X order, DShot300, bidirectional (Bluejay ESC) ---
+FRAME_CLASS,1
+FRAME_TYPE,12
+MOT_PWM_TYPE,5
+SERVO_BLH_BDMASK,15
+SERVO_BLH_POLES,12
+MOT_THST_HOVER,0.25
+MOT_HOVER_LEARN,2
+MOT_THST_EXPO,0.40
+MOT_BAT_VOLT_MAX,12.6
+MOT_BAT_VOLT_MIN,9.9
+# Total current cap: 35 A (41 C on 850 mAh 150C pack, 8.75 A/motor vs 40 A ESC)
+MOT_BAT_CURR_MAX,35
+
+# --- Rate loop: starting gains scaled to V7 3.0" airframe inertia. Do not run Autotune indoors. ---
+ATC_RAT_RLL_P,0.050
+ATC_RAT_RLL_I,0.050
+ATC_RAT_RLL_D,0.0011
+ATC_RAT_PIT_P,0.050
+ATC_RAT_PIT_I,0.050
+ATC_RAT_PIT_D,0.0011
+ATC_RAT_RLL_FLTD,40
+ATC_RAT_RLL_FLTT,40
+ATC_RAT_PIT_FLTD,40
+ATC_RAT_PIT_FLTT,40
+
+# --- Vibration filters: RPM-tracking harmonic notch (V7 hover 1/rev ~276 Hz, BPF ~551 Hz) ---
+INS_GYRO_FILTER,80
+INS_ACCEL_FILTER,20
+INS_HNTCH_ENABLE,1
+INS_HNTCH_MODE,3
+INS_HNTCH_REF,1
+INS_HNTCH_FREQ,150
+INS_HNTCH_BW,60
+INS_HNTCH_ATT,40
+INS_HNTCH_HMNCS,3
+INS_HNTCH_OPTS,2
+
+# --- Serial ports ---
+SERIAL6_PROTOCOL,23
+RC_PROTOCOLS,512
+SERIAL3_PROTOCOL,1
+SERIAL3_BAUD,115
+SERIAL3_OPTIONS,1024
+SERIAL5_PROTOCOL,2
+SERIAL5_BAUD,115
+SR2_EXTRA1,20
+SR2_POSITION,20
+SR2_EXTRA3,20
+SR2_RC_CHAN,5
+SR2_EXT_STAT,2
+
+# --- MTF-01 optical flow and LiDAR ---
+FLOW_TYPE,5
+FLOW_FXSCALER,0
+FLOW_FYSCALER,0
+FLOW_ORIENT_YAW,0
+RNGFND1_TYPE,10
+RNGFND1_ORIENT,25
+RNGFND1_MIN_CM,2
+RNGFND1_MAX_CM,800
+RNGFND1_GNDCLEAR,5
+
+# --- EKF3 without GPS ---
+AHRS_EKF_TYPE,3
+EK2_ENABLE,0
+EK3_ENABLE,1
+GPS1_TYPE,0
+EK3_SRC1_POSXY,0
+EK3_SRC1_VELXY,5
+EK3_SRC1_POSZ,2
+EK3_SRC1_VELZ,0
+EK3_SRC1_YAW,1
+
+# --- Modes and limits. CH5: low Stabilize, mid AltHold, high Loiter. CH6 high records. ---
+FLTMODE_CH,5
+FLTMODE1,0
+FLTMODE2,0
+FLTMODE3,2
+FLTMODE4,2
+FLTMODE5,5
+FLTMODE6,5
+ANGLE_MAX,2000
+# 0.4 m/s cap (rigid wall impact limit 0.69 m/s, 1.05 m/s with 5 mm foam strip)
+LOIT_SPEED,40
+LOIT_ACC_MAX,100
+LOIT_BRK_ACCEL,100
+PILOT_Y_RATE,45
+PILOT_SPEED_UP,50
+PILOT_SPEED_DN,50
+
+# --- Failsafes: always LAND. RTL would climb into the ceiling. ---
+FS_THR_ENABLE,3
+FS_EKF_ACTION,1
+BATT_MONITOR,4
+BATT_CAPACITY,850
+BATT_ARM_VOLT,11.4
+BATT_LOW_VOLT,10.5
+BATT_CRT_VOLT,9.9
+# 20% reserve = 170 mAh remaining on 850 mAh pack
+BATT_LOW_MAH,170
+BATT_FS_LOW_ACT,1
+BATT_FS_CRT_ACT,1
+
+# --- Arming: all checks on, no GPS or compass fitted ---
+ARMING_CHECK,1
+COMPASS_USE,0
+COMPASS_USE2,0
+COMPASS_USE3,0
