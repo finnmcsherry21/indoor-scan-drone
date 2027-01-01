@@ -1,0 +1,42 @@
+{
+ "diagram": "/workspace/indoor-scan-drone/docs/wiring_to_mcu_V8.png",
+ "wire_data_source": "/workspace/indoor-scan-drone/scripts/wiring_2d_V7.py",
+ "length_source": "/workspace/indoor-scan-drone/docs/wire_lengths_V6.json",
+ "pin_source": [
+  "/workspace/indoor-scan-drone/docs/wire_list_V6.csv",
+  "/workspace/indoor-scan-drone/docs/WIRING.md"
+ ],
+ "parts": {
+  "SpeedyBee F405 AIO flight controller": {
+   "kind": "real product photo, top-down",
+   "file": "docs/component_photos/speedybee.png",
+   "source": "indoor-scan-drone/scripts/board_photos/clean_sb.png"
+  },
+  "MicoAir MTF-01 optical flow + LiDAR": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/mtf01.png",
+   "source": "indoor-scan-drone/scripts/board_photos/clean_mtf.png"
+  },
+  "Seeed XIAO ESP32S3 Sense": {
+   "kind": "real product photo, bottom side (rotated 180)",
+   "file": "docs/component_photos/xiao.png",
+   "source": "indoor-scan-drone/scripts/board_photos/clean_xiao.png"
+  },
+  "HappyModel EP2 ELRS receiver": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/ep2.png",
+   "source": "indoor-scan-drone/scripts/board_photos/clean_ep2.png"
+  },
+  "Tattu 3S 550 mAh LiHV battery": {
+   "kind": "real product photo (mirrored so the XT30 leads face the FC)",
+   "file": "docs/component_photos/tattu.png",
+   "source": "https://www.myfpvstore.com Tattu 3S XT30"
+  },
+  "T-Motor F1404 3800KV (x4)": {
+   "kind": "real product photo",
+   "file": "docs/component_photos/m1103.png",
+   "source": "https://pyrodrone.com/cdn/shop/products/1_bdbec925-2417-411b-8fc6-06601d50c3cf_1200x1200.jpg"
+  }
+ },
+ "notes": "Pin names are printed on/next to each pad. Motor phase leads A/B/C are labelled at the motor base."
+}

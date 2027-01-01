@@ -1,0 +1,17 @@
+Indoor scan drone wiring_to_mcu_V8 automated check
+wires drawn: 26
+overlaps: 0
+wires passing through a component image: 0
+mid-wire T-junctions: 0
+lever connectors with empty ports / wrong size: 0
+duplicate wire IDs: 0
+wires without exactly one ID label: 0 
+labels that are not wire IDs: 0
+label/label collisions: 0 
+labels covering another wire: 0 
+table vs drawing ID mismatch: 0
+Parallel centerline gaps under 16 px (still separated, not overlapping):
+Lever connectors: none in this design.
+Colour rule (red = power only, black = ground only): OK
+sheet size px: (4200, 4872)
+Checker: /workspace/wiring2d-share/check_routes.py, check_stub.py, via /workspace/wiring2d-mine/w2d.py
